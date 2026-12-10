@@ -66,6 +66,9 @@ All notable changes to this project will be documented in this file.
 - `grunt coverage` copies the test templates into `src/test/tmp/` before
   running the tests, as `grunt test` does; without them six tests failed and
   the coverage of `tasks/callrollup.js` stayed below 100 % (#7)
+- ESLint parses the CommonJS sources as `commonjs` instead of `module`:
+  `ecmaVersion` and `sourceType` moved from `parserOptions` to
+  `languageOptions`, where ESLint's flat config reads them (#3)
 
 ## [1.0.0] - 2026-01-20
 
