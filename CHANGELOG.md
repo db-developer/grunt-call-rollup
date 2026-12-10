@@ -88,6 +88,9 @@ All notable changes to this project will be documented in this file.
 - The usage example in `README.md` sets `dryrun` and `override` in the
   `options` of the target; directly in the target the task ignored them, so
   the example ran Rollup instead of a dry run (#26)
+- The package contains `CHANGELOG.md`, `AI.md` and `AGENTS.md`, which the
+  navigation lines of the README link to; `files` in `package.json` did not
+  list them (#29)
 
 ## [1.0.0] - 2026-01-20
 
