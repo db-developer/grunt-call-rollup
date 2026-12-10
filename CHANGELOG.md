@@ -66,6 +66,10 @@ All notable changes to this project will be documented in this file.
 - Moved the tests from `src/test/any/` to `src/test/lib/` and the test
   templates from `src/test/template/` to `src/test/templates/`, as in the
   other grunt plugins; added `AGENTS.md`, adapted to this plugin (#5)
+- `grunt test` runs `check_outdated` first, as in grunt-nyc-mocha; updated
+  the outdated devDependencies `@rollup/plugin-commonjs` 29.1.1,
+  `grunt-call-npm` 2, `grunt-check-outdated` 2 and `grunt-jsdoc2md` 2.0.1
+  (#21)
 
 ### Fixed
 

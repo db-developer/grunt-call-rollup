@@ -91,16 +91,16 @@ the npm scripts `test`, `coverage`, `build`, `docs` and `all` only call
 Grunt. The task chains are defined in `Gruntfile.js`, their configuration
 in `.config/grunt/*.js`.
 
-- Tests: `npx grunt test`. Runs ESLint, `clean:test` (removes
+- Tests: `npx grunt test`. Runs `check_outdated` (needs network access and
+  fails while a devDependency is outdated), ESLint, `clean:test` (removes
   `src/test/tmp/`), `mkdir` (`build/`, `dist/`, `src/test/tmp/`),
   `copy:test` (templates, see section 1), then `nyc_mocha` on
   `src/test/**/*.spec.js`. Tests and coverage run in one pass (see
-  Coverage). The chain does not run `check_outdated`; its configuration
-  exists, but no chain calls it. Use it instead of `npm test`.
+  Coverage). Use it instead of `npm test`.
 - Coverage: `npx grunt coverage` (nyc with mocha; thresholds of 100 % for
   lines, statements, functions and branches, per file; reports in
-  `dist/coverage/`). The same chain as `test`, but `clean` runs all
-  targets (removes `build/`, `dist/coverage/`, `src/test/tmp/` and
+  `dist/coverage/`). The same chain as `test` without `check_outdated`,
+  and `clean` runs all targets (removes `build/`, `dist/coverage/`, `src/test/tmp/` and
   `dist/*.tgz`).
 - Single test files are not run on their own. All tests run in the order of
   their file names (see section 6).
