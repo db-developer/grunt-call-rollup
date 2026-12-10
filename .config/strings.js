@@ -32,7 +32,7 @@ module.exports = {
   ROLLUP:       "rollup",
   SRC:          "src",
   TASKS:        "tasks",
-  TEMPLATE:     "template",
+  TEMPLATES:    "templates",
   TEST:         "test",
   TMP:          "tmp"
 }
