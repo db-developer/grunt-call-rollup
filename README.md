@@ -71,12 +71,15 @@ module.exports = function ( grunt, options ) {
   return {
     options: {
       config: ".config/rollup.config.json" // path to Rollup configuration file
-                        // 'config' is [required!] in either 'options' or a build target
+                        // 'config' is [required!] in either these task-level
+                        // 'options' or in the 'options' of a target
     },
     always: { // target 'always' of Grunt multitask 'call_rollup'
-      dryrun: true,     // outputs Rollup options but does not run Rollup
-      override: {       // [optional!] a full or partial Rollup configuration which
+      options: {        // options of a target extend and override the task-level options
+        dryrun: true,   // outputs Rollup options but does not run Rollup
+        override: {     // [optional!] a full or partial Rollup configuration which
                         // overrides the values found in the Rollup config file
+        }
       }
     }
   };
