@@ -10,6 +10,7 @@
     * [.readConfig(grunt, config, [cmdline])](#module_grunt-call-rollup/tasks/callrollup.readConfig) ⇒ <code>Promise.&lt;{options: Array.&lt;Object&gt;, warnings: Object}&gt;</code>
     * [.execute(grunt, task, obj)](#module_grunt-call-rollup/tasks/callrollup.execute) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.runTask(grunt, task)](#module_grunt-call-rollup/tasks/callrollup.runTask) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.createTaskFunction(grunt, [run])](#module_grunt-call-rollup/tasks/callrollup.createTaskFunction) ⇒ <code>function</code>
     * [.registerMultiTask(grunt)](#module_grunt-call-rollup/tasks/callrollup.registerMultiTask)
 
 
@@ -86,10 +87,27 @@
 | task | <code>grunt.task</code> | The current Grunt task instance. |
 
 
+<br><a name="module_grunt-call-rollup/tasks/callrollup.createTaskFunction"></a>
+
+### grunt-call-rollup/tasks/callrollup.createTaskFunction(grunt, [run]) ⇒ <code>function</code>
+> Creates the function Grunt calls when the `call_rollup` task runs.> >  Grunt ignores a Promise returned by a task function. The created>  function therefore marks itself as asynchronous with `this.async()`>  and finishes the task only after `run` has settled: with `done()` if>  it resolves, with `done( false )` after logging the error if it>  rejects or throws.
+
+**Returns**: <code>function</code> - The task function; Grunt calls it with the task as `this`.  
+**Throws**:
+
+- <code>TypeError</code> If `grunt` is missing.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| grunt | <code>grunt</code> | The Grunt runtime instance passed to `run`. |
+| [run] | <code>function</code> | Runs the task and returns a Promise; defaults to `runTask`. |
+
+
 <br><a name="module_grunt-call-rollup/tasks/callrollup.registerMultiTask"></a>
 
 ### grunt-call-rollup/tasks/callrollup.registerMultiTask(grunt)
-> Registers the `call_rollup` multitask with Grunt.> >  This is the main integration point for `grunt-call-rollup` in a Gruntfile.>  It wraps the asynchronous task execution pipeline:>    1. Resolves task options via `runTask`.>    2. Handles logging and error reporting.
+> Registers the `call_rollup` multitask with Grunt.> >  This is the main integration point for `grunt-call-rollup` in a Gruntfile.>  The task function comes from `createTaskFunction`: it delegates to>  `runTask`, lets Grunt wait until the run has finished, and logs and>  fails the task if the run fails.
 
 
 | Param | Type | Description |

@@ -19,4 +19,5 @@
     * [.readConfig(grunt, config, [cmdline])](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.readConfig) ⇒ <code>Promise.&lt;{options: Array.&lt;Object&gt;, warnings: Object}&gt;</code>
     * [.execute(grunt, task, obj)](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.execute) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.runTask(grunt, task)](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.runTask) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.createTaskFunction(grunt, [run])](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.createTaskFunction) ⇒ <code>function</code>
     * [.registerMultiTask(grunt)](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.registerMultiTask)
