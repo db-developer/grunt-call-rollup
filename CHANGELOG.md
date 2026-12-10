@@ -57,6 +57,9 @@ All notable changes to this project will be documented in this file.
   Gruntfile is linted on case-sensitive file systems (#1)
 - `grunt dist` failed with `Task "undefined:pack" not found`: `CALL_NPM` was
   missing in `.config/strings.js`
+- `grunt coverage` copies the test templates into `src/test/tmp/` before
+  running the tests, as `grunt test` does; without them six tests failed and
+  the coverage of `tasks/callrollup.js` stayed below 100 % (#7)
 
 ## [1.0.0] - 2026-01-20
 
