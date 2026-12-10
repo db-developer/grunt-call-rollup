@@ -85,6 +85,9 @@ All notable changes to this project will be documented in this file.
 - ESLint parses the CommonJS sources as `commonjs` instead of `module`:
   `ecmaVersion` and `sourceType` moved from `parserOptions` to
   `languageOptions`, where ESLint's flat config reads them (#3)
+- The usage example in `README.md` sets `dryrun` and `override` in the
+  `options` of the target; directly in the target the task ignored them, so
+  the example ran Rollup instead of a dry run (#26)
 
 ## [1.0.0] - 2026-01-20
 
