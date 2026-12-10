@@ -63,6 +63,9 @@ All notable changes to this project will be documented in this file.
   octal literal in `.config/grunt/mkdir.js`, unused bindings in the tests (#2)
 - Removed the unused devDependency `grunt-move`; `grunt dist` packs with
   `call_npm:pack` directly into `dist/` (#18)
+- Moved the tests from `src/test/any/` to `src/test/lib/` and the test
+  templates from `src/test/template/` to `src/test/templates/`, as in the
+  other grunt plugins; added `AGENTS.md`, adapted to this plugin (#5)
 
 ### Fixed
 
