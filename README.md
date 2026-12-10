@@ -56,14 +56,14 @@ Of course, the task can be integrated into any complex build process.
 ## Usage
 
 The following examples assume that the Grunt plugin `load-grunt-config` is used.
-Alternatively, the configuration can be integrated directly into the `gruntfile.js`.
+Alternatively, the configuration can be integrated directly into the `Gruntfile.js`.
 
 ```javascript
 // file call_rollup.js
 module.exports = function ( grunt, options ) {
   return {
     options: {
-      config: ".conf/rollup.config.json" // path to Rollup configuration file
+      config: ".config/rollup.config.json" // path to Rollup configuration file
                         // 'config' is [required!] in either 'options' or a build target
     },
     always: { // target 'always' of Grunt multitask 'call_rollup'
