@@ -43,11 +43,20 @@ All notable changes to this project will be documented in this file.
   `mocha` 12
 - Added `@eslint/js` and `globals` as devDependencies (required by the ESLint
   configuration since ESLint 10)
+- The CI and release workflows run on Node.js 24 with current actions and
+  `npx grunt`, as in grunt-nyc-mocha. The release workflow checks that the
+  version matches the release tag and is not yet on npm, packs `build/` with
+  `grunt dist` and publishes that `.tgz`; it no longer runs the default task
+  with `deploy`
+- Moved the GitLab CI configuration from `.gitlab-ci.yml` to
+  `.gitlab/workflows/ci.yml` and set its image to `node:24-alpine`
 
 ### Fixed
 
 - The ESLint target names `Gruntfile.js` instead of `gruntfile.js`, so the
   Gruntfile is linted on case-sensitive file systems (#1)
+- `grunt dist` failed with `Task "undefined:pack" not found`: `CALL_NPM` was
+  missing in `.config/strings.js`
 
 ## [1.0.0] - 2026-01-20
 
