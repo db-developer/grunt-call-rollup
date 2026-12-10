@@ -184,12 +184,46 @@ module.exports.runTask = async function runTask(grunt, task) {
 }
 
 /**
+ *  Error message used when the Grunt instance is missing.
+ *  @ignore
+ */
+const MSG_GRUNT_EXPECTED = "createTaskFunction: missing parameter 'grunt'";
+
+/**
+ *  Creates the function Grunt calls when the `call_rollup` task runs.
+ *
+ *  Grunt ignores a Promise returned by a task function. The created
+ *  function therefore marks itself as asynchronous with `this.async()`
+ *  and finishes the task only after `run` has settled: with `done()` if
+ *  it resolves, with `done( false )` after logging the error if it
+ *  rejects or throws.
+ *
+ *  @function createTaskFunction
+ *  @memberof module:grunt-call-rollup/tasks/callrollup
+ *  @param {grunt} grunt - The Grunt runtime instance passed to `run`.
+ *  @param {Function} [run] - Runs the task and returns a Promise; defaults to `runTask`.
+ *  @returns {Function} The task function; Grunt calls it with the task as `this`.
+ *  @throws {TypeError} If `grunt` is missing.
+ */
+module.exports.createTaskFunction = function createTaskFunction( grunt, run ) {
+  if ( ! grunt ) { throw new TypeError( MSG_GRUNT_EXPECTED ); }
+  return function taskFunction() {
+    const task   = this;
+    const done   = task.async();
+    const runner = run ?? module.exports.runTask;
+    Promise.resolve().then(() => runner( grunt, task ))
+                     .then((       ) => { done(); },
+                           ( error ) => { grunt.log.error( error ); done( false ); });
+  };
+}
+
+/**
  *  Registers the `call_rollup` multitask with Grunt.
  *
  *  This is the main integration point for `grunt-call-rollup` in a Gruntfile.
- *  It wraps the asynchronous task execution pipeline:
- *    1. Resolves task options via `runTask`.
- *    2. Handles logging and error reporting.
+ *  The task function comes from `createTaskFunction`: it delegates to
+ *  `runTask`, lets Grunt wait until the run has finished, and logs and
+ *  fails the task if the run fails.
  *
  *  @function registerMultiTask
  *  @memberof module:grunt-call-rollup/tasks/callrollup
@@ -197,11 +231,5 @@ module.exports.runTask = async function runTask(grunt, task) {
  */
 module.exports.registerMultiTask = function registerMultiTask( grunt ) {
   grunt.registerMultiTask( constants.TASKNAME, constants.TASKDESCRIPTION,
-    /* istanbul ignore next */ function () {
-    const task = this;
-    const done = task.async();
-    module.exports.runTask( grunt, task )
-                  .then((       ) => { done()},
-                        ( error ) => { grunt.log.error( error ); done( false )});
-  });
+                           module.exports.createTaskFunction( grunt ));
 }
