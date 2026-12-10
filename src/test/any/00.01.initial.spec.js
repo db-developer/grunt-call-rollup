@@ -8,18 +8,18 @@ const assert = require( "assert" );
 
 ( async function() {
   const constants = require( "./00.00.constants" );
-  const env       = await constants.env;
+  await constants.env;
 
   describe( "00.01.initial.spec.js", () => {
     describe( "Testing for prerequisites.", () => {
       it( "Check for availability of assertion library 'expect.js'", () => {
           assert.doesNotThrow(() => {
-             const test = require( "expect.js" );
+             require( "expect.js" );
           }, undefined, "Missing assertion framework 'expect.js'" );
       });
       it( "Check for availability of bundeling library 'rollup'", () => {
           assert.doesNotThrow(() => {
-             const test = require( "rollup" );
+             require( "rollup" );
           }, undefined, "Missing bundeling framework 'rollup'" );
       });
     });
