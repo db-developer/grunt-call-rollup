@@ -9,13 +9,15 @@ Integrate Rollup builds directly into Grunt processes using the Rollup JavaScrip
 ![Build & Test](https://github.com/db-developer/grunt-call-rollup/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/grunt-call-rollup/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/grunt-call-rollup)
 
-[\[BOTTOM\]](#how-the-task-works) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
+[\[BOTTOM\]](#versioning) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
 ## Content
 
 - Usage (see further down this page)
+  - [Requirements](#requirements)
   - [Getting started guide](#getting-started)
   - [Usage and examples](#usage)
+  - [Versioning](#versioning)
 
 - Developers
   - [Testing grunt-call-rollup](docs/grunt.md#testing)
@@ -26,6 +28,12 @@ Integrate Rollup builds directly into Grunt processes using the Rollup JavaScrip
   - [API of package grunt-call-rollup](docs/api.index.md)
 
 [Changelog](CHANGELOG.md)
+
+## Requirements
+
+- Node.js \>= 24
+- Grunt 1.x
+- Rollup 4, installed in the consuming project (`npm install rollup --save-dev`)
 
 ## Getting started
 
@@ -85,5 +93,44 @@ This means:
 - No shell execution is involved
 - No dependency on a globally installed Rollup binary
 - Full control over the Rollup configuration object at runtime
+
+## Versioning
+
+`grunt-call-rollup` follows [Semantic Versioning](https://semver.org/).
+
+The public interface of the plugin is:
+
+- the task name `call_rollup` and its registration with
+  `grunt.loadNpmTasks( "grunt-call-rollup" )`
+- the task options documented in section [usage](#usage) (`config`,
+  `override` and `dryrun`), together with their defaults
+- the documented behavior: the task loads the Rollup configuration file
+  with Rollup's JavaScript API as described in
+  [How the task works](#how-the-task-works), applies `override`, writes
+  every bundle (or only logs the configuration with `dryrun`), and fails if
+  the configuration cannot be loaded or Rollup fails
+- the supported Node.js, Grunt and Rollup versions (see
+  [Requirements](#requirements))
+
+Not part of the public interface:
+
+- the modules in `src/lib/` and the API documentation generated from them
+- the log messages of the task
+- Rollup itself: its configuration options, plugins and output come with
+  the Rollup version of the consuming project
+
+Changes are classified as follows:
+
+- **Major:** removing or renaming the task or an option; changing a
+  documented default; making the task fail where it succeeded before, or
+  the other way round; raising the minimum Node.js, Grunt or Rollup
+  version.
+- **Minor:** new options, additional accepted values for an option;
+  support for a new major version of Rollup; marking an option as
+  deprecated without removing it.
+- **Patch:** bug fixes that restore documented behavior; documentation;
+  internal changes in `src/lib/` and changes to build and tests that leave
+  the public interface unchanged; updates of `devDependencies`.
+- In doubt, a change is major.
 
 [\[TOP\]](#grunt-call-rollup) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)

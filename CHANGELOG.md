@@ -70,6 +70,8 @@ All notable changes to this project will be documented in this file.
   the outdated devDependencies `@rollup/plugin-commonjs` 29.1.1,
   `grunt-call-npm` 2, `grunt-check-outdated` 2 and `grunt-jsdoc2md` 2.0.1
   (#21)
+- `README.md` documents the requirements (Node.js, Grunt, Rollup) and the
+  versioning: the public interface and how changes are classified (#24)
 
 ### Fixed
 
