@@ -1,24 +1,46 @@
-[BOTTOM](#001---2024-08-26) [AI](AI.md) [LICENSE](LICENSE) [README](README.md)
-
 # Changelog
+
+[\[BOTTOM\]](#001---2024-08-26) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md) • [\[API\]](docs/api.index.md)
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [Unreleased] - \<date\>
 
 ### Added
 
 - No additions yet
 
+### Changed
+
+- No changes yet
+
 ### Fixed
 
 - No fixes yet
 
-## [1.0.1] - 2026-03-0
+## [1.0.1] - \<date\>
+
+### Added
 
 - Added AI.md to document the use of AI in the development of this project.
 - Added links to AI.md, CHANGELOG.md and LICENSE.md for better navigation and documentation.
+
+### Changed
+
 - Updated package.json to reflect the latest version and dependencies.
+- Moved the configuration folder from `.conf/` to `.config/`
+- Removed the Travis CI configuration (`.travis.yml`)
+- `README.md`, `CHANGELOG.md`, `LICENSE` and `AI.md` follow the templates of
+  the documentation conventions (order of title, badges and navigation;
+  complete navigation lines)
+- Removed the dependencies badge: its data source, Libraries.io, was shut
+  down (#6)
+- `AI.md` describes the CommonJS code base instead of TypeScript
+
+### Fixed
+
+- The ESLint target names `Gruntfile.js` instead of `gruntfile.js`, so the
+  Gruntfile is linted on case-sensitive file systems (#1)
 
 ## [1.0.0] - 2026-01-20
 
@@ -42,4 +64,6 @@ All notable changes to this project will be documented in this file.
 
 Initial version
 
-[TOP](#changelog) [AI](AI.md) [LICENSE](LICENSE) [README](README.md)
+[\[TOP\]](#changelog) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md) • [\[API\]](docs/api.index.md)
+
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->
