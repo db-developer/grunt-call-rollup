@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- No changes yet
+- Updated the devDependency `grunt-jsonfile` to 2 (#31)
 
 ### Fixed
 
