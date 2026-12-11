@@ -14,7 +14,10 @@
 <br><a name="module_grunt-call-rollup/options/callrollup.getOptions"></a>
 
 ### grunt-call-rollup/options/callrollup.getOptions() ⇒ <code>Object</code>
-> Returns the default options for the `call_rollup` task.> >  These defaults are used as a base and will be merged with>  task-specific options provided via `task.options()`.
+> Returns the default options for the `call_rollup` task.
+> 
+>  These defaults are used as a base and will be merged with
+>  task-specific options provided via `task.options()`.
 
 **Returns**: <code>Object</code> - default options object  
 **Properties**
@@ -28,7 +31,13 @@
 <br><a name="module_grunt-call-rollup/options/callrollup.getTaskOptions"></a>
 
 ### grunt-call-rollup/options/callrollup.getTaskOptions(task) ⇒ <code>Object</code>
-> Returns task-specific options for the `call_rollup` task.> >  The returned object is a merge of the default options and the>  options provided via `task.options()`.> >  A deep clone is used to avoid side effects caused by Grunt's>  internal option handling in multi-task environments.
+> Returns task-specific options for the `call_rollup` task.
+> 
+>  The returned object is a merge of the default options and the
+>  options provided via `task.options()`.
+> 
+>  A deep clone is used to avoid side effects caused by Grunt's
+>  internal option handling in multi-task environments.
 
 **Returns**: <code>Object</code> - Resolved task options  
 
@@ -40,7 +49,12 @@
 <br><a name="module_grunt-call-rollup/options/callrollup.toArgs"></a>
 
 ### grunt-call-rollup/options/callrollup.toArgs(grunt, task, [options]) ⇒ <code>Promise.&lt;Object&gt;</code>
-> Converts task-specific options for the `call_rollup` task into>  a plain options object used for executing Rollup.> >  If an `options` object is provided explicitly, it will be deep-cloned>  using `structuredClone()` to prevent unintended mutations.>  Otherwise, task options are resolved via `getTaskOptions()`.
+> Converts task-specific options for the `call_rollup` task into
+>  a plain options object used for executing Rollup.
+> 
+>  If an `options` object is provided explicitly, it will be deep-cloned
+>  using `structuredClone()` to prevent unintended mutations.
+>  Otherwise, task options are resolved via `getTaskOptions()`.
 
 **Returns**: <code>Promise.&lt;Object&gt;</code> - Resolved options object  
 **Throws**:
@@ -54,3 +68,5 @@
 | task | <code>grunt.task</code> | The current Grunt task instance |
 | [options] | <code>Object</code> | Optional task options override |
 
+
+<!-- markdownlint-disable-file -->

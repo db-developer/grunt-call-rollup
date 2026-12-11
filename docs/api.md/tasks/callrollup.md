@@ -2,7 +2,12 @@
 <br><a name="module_grunt-call-rollup/tasks/callrollup"></a>
 
 ## grunt-call-rollup/tasks/callrollup
-> lib/tasks/callrollup.js: grunt-call-rollup> > Implements the core logic of the `call_rollup` Grunt multitask.> > This module provides functions for loading Rollup, reading config files,> preparing task options, executing Rollup bundles, and registering the task.
+> lib/tasks/callrollup.js: grunt-call-rollup
+> 
+> Implements the core logic of the `call_rollup` Grunt multitask.
+> 
+> This module provides functions for loading Rollup, reading config files,
+> preparing task options, executing Rollup bundles, and registering the task.
 
 
 * [grunt-call-rollup/tasks/callrollup](#module_grunt-call-rollup/tasks/callrollup)
@@ -17,7 +22,11 @@
 <br><a name="module_grunt-call-rollup/tasks/callrollup.getPackage"></a>
 
 ### grunt-call-rollup/tasks/callrollup.getPackage(grunt, [pkg]) ⇒ <code>Promise.&lt;Object&gt;</code>
-> Loads a Node.js package, defaulting to `rollup`.> >  This function attempts to `require()` the given package name and>  resolves the module. If the package cannot be found, the promise>  is rejected and an optional Grunt error is logged.
+> Loads a Node.js package, defaulting to `rollup`.
+> 
+>  This function attempts to `require()` the given package name and
+>  resolves the module. If the package cannot be found, the promise
+>  is rejected and an optional Grunt error is logged.
 
 **Returns**: <code>Promise.&lt;Object&gt;</code> - Resolves with the required module.  
 **Throws**:
@@ -34,9 +43,16 @@
 <br><a name="module_grunt-call-rollup/tasks/callrollup.readConfig"></a>
 
 ### grunt-call-rollup/tasks/callrollup.readConfig(grunt, config, [cmdline]) ⇒ <code>Promise.&lt;{options: Array.&lt;Object&gt;, warnings: Object}&gt;</code>
-> Loads and parses a Rollup configuration file.> >  This function attempts to load a Rollup config file (JS or JSON) using>  Rollup's `loadConfigFile` helper. Optional `cmdline` parameters can>  override configuration entries.> >  All warnings emitted by Rollup during config loading are flushed.
+> Loads and parses a Rollup configuration file.
+> 
+>  This function attempts to load a Rollup config file (JS or JSON) using
+>  Rollup's `loadConfigFile` helper. Optional `cmdline` parameters can
+>  override configuration entries.
+> 
+>  All warnings emitted by Rollup during config loading are flushed.
 
-**Returns**: <code>Promise.&lt;{options: Array.&lt;Object&gt;, warnings: Object}&gt;</code> - Resolves with         the loaded configuration and warnings object.  
+**Returns**: <code>Promise.&lt;{options: Array.&lt;Object&gt;, warnings: Object}&gt;</code> - Resolves with
+         the loaded configuration and warnings object.  
 **Throws**:
 
 - <code>Error</code> If `config` is invalid or `cmdline` is not an object/null/undefined.
@@ -52,7 +68,14 @@
 <br><a name="module_grunt-call-rollup/tasks/callrollup.execute"></a>
 
 ### grunt-call-rollup/tasks/callrollup.execute(grunt, task, obj) ⇒ <code>Promise.&lt;Object&gt;</code>
-> Executes the Rollup bundler using the provided task options.> > This function performs the following steps:>   1. Validates the presence of the `obj` wrapper and its `config`.>   2. Loads the Rollup configuration via `readConfig`.>   3. Logs the configuration and any warnings.>   4. If `dryrun` is true, only logs the execution plan.>   5. Otherwise, loads the Rollup package and executes each bundle.
+> Executes the Rollup bundler using the provided task options.
+> 
+> This function performs the following steps:
+>   1. Validates the presence of the `obj` wrapper and its `config`.
+>   2. Loads the Rollup configuration via `readConfig`.
+>   3. Logs the configuration and any warnings.
+>   4. If `dryrun` is true, only logs the execution plan.
+>   5. Otherwise, loads the Rollup package and executes each bundle.
 
 **Returns**: <code>Promise.&lt;Object&gt;</code> - Resolves with either the original `obj` (for dryrun) or the Rollup instance.  
 **Throws**:
@@ -73,7 +96,14 @@
 <br><a name="module_grunt-call-rollup/tasks/callrollup.runTask"></a>
 
 ### grunt-call-rollup/tasks/callrollup.runTask(grunt, task) ⇒ <code>Promise.&lt;Object&gt;</code>
-> Runs the `call_rollup` task for the given Grunt task instance.> >  This function performs the full execution pipeline:>    1. Converts task-specific options into an options object via `toArgs`.>    2. Executes Rollup with the resolved options using `execute`.> >  It returns a Promise that resolves once the task has completed, either>  successfully or with a Rollup instance.
+> Runs the `call_rollup` task for the given Grunt task instance.
+> 
+>  This function performs the full execution pipeline:
+>    1. Converts task-specific options into an options object via `toArgs`.
+>    2. Executes Rollup with the resolved options using `execute`.
+> 
+>  It returns a Promise that resolves once the task has completed, either
+>  successfully or with a Rollup instance.
 
 **Returns**: <code>Promise.&lt;Object&gt;</code> - Resolves with the Rollup instance or task options, depending on execution.  
 **Throws**:
@@ -90,7 +120,13 @@
 <br><a name="module_grunt-call-rollup/tasks/callrollup.createTaskFunction"></a>
 
 ### grunt-call-rollup/tasks/callrollup.createTaskFunction(grunt, [run]) ⇒ <code>function</code>
-> Creates the function Grunt calls when the `call_rollup` task runs.> >  Grunt ignores a Promise returned by a task function. The created>  function therefore marks itself as asynchronous with `this.async()`>  and finishes the task only after `run` has settled: with `done()` if>  it resolves, with `done( false )` after logging the error if it>  rejects or throws.
+> Creates the function Grunt calls when the `call_rollup` task runs.
+> 
+>  Grunt ignores a Promise returned by a task function. The created
+>  function therefore marks itself as asynchronous with `this.async()`
+>  and finishes the task only after `run` has settled: with `done()` if
+>  it resolves, with `done( false )` after logging the error if it
+>  rejects or throws.
 
 **Returns**: <code>function</code> - The task function; Grunt calls it with the task as `this`.  
 **Throws**:
@@ -107,10 +143,17 @@
 <br><a name="module_grunt-call-rollup/tasks/callrollup.registerMultiTask"></a>
 
 ### grunt-call-rollup/tasks/callrollup.registerMultiTask(grunt)
-> Registers the `call_rollup` multitask with Grunt.> >  This is the main integration point for `grunt-call-rollup` in a Gruntfile.>  The task function comes from `createTaskFunction`: it delegates to>  `runTask`, lets Grunt wait until the run has finished, and logs and>  fails the task if the run fails.
+> Registers the `call_rollup` multitask with Grunt.
+> 
+>  This is the main integration point for `grunt-call-rollup` in a Gruntfile.
+>  The task function comes from `createTaskFunction`: it delegates to
+>  `runTask`, lets Grunt wait until the run has finished, and logs and
+>  fails the task if the run fails.
 
 
 | Param | Type | Description |
 | --- | --- | --- |
 | grunt | <code>grunt</code> | The Grunt runtime instance. |
 
+
+<!-- markdownlint-disable-file -->

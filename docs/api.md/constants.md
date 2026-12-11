@@ -23,3 +23,5 @@
 > The description used for the 'call_rollup' multitask.
 
 **Default**: <code>&quot;Run rollup bundler from grunt.&quot;</code>  
+
+<!-- markdownlint-disable-file -->
