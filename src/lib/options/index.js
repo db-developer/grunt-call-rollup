@@ -22,8 +22,8 @@ const callrollup = require( "./callrollup" );
  *  Converts task-specific options for the `call_rollup` task into
  *  a plain options object used for executing Rollup.
  *
- *  This is a re-export of function [toArgs]{@link callrollup.md#.toArgs}
- *  published by module [options/callrollup]{@link callrollup.md}
+ *  This is a re-export of function [toArgs]{@link module:grunt-call-rollup/options/callrollup.toArgs}
+ *  published by module [options/callrollup]{@link module:grunt-call-rollup/options/callrollup}
  *
  *  @function module:grunt-call-rollup/options.toArgs
  *  @param   {grunt}        grunt    The Grunt runtime instance
