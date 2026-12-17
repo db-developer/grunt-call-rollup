@@ -23,7 +23,7 @@ const callrollup = require( "./callrollup" );
  *
  *  This function is the main entry point to integrate `grunt-call-rollup`
  *  into a Gruntfile. Internally, it forwards to
- *  [callrollup.registerMultiTask]{@link ./callrollup.md#.registerMultiTask}.
+ *  [callrollup.registerMultiTask]{@link module:grunt-call-rollup/tasks/callrollup.registerMultiTask}.
  *
  *  @function module:grunt-call-rollup/tasks.registerMultiTask
  *  @param  {grunt} grunt - The Grunt runtime instance.

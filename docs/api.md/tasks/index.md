@@ -17,7 +17,7 @@
 > 
 >  This function is the main entry point to integrate `grunt-call-rollup`
 >  into a Gruntfile. Internally, it forwards to
->  [callrollup.registerMultiTask](./callrollup.md#.registerMultiTask).
+>  [callrollup.registerMultiTask](callrollup.md#module_grunt-call-rollup/tasks/callrollup.registerMultiTask).
 
 
 | Param | Type | Description |

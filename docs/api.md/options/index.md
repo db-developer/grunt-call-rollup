@@ -16,8 +16,8 @@
 > Converts task-specific options for the `call_rollup` task into
 >  a plain options object used for executing Rollup.
 > 
->  This is a re-export of function [toArgs](callrollup.md#.toArgs)
->  published by module [options/callrollup](callrollup.md)
+>  This is a re-export of function [toArgs](callrollup.md#module_grunt-call-rollup/options/callrollup.toArgs)
+>  published by module [options/callrollup](callrollup.md#module_grunt-call-rollup/options/callrollup)
 
 **Returns**: <code>Promise.&lt;Object&gt;</code> - Resolved options object  
 
