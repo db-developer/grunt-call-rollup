@@ -9,6 +9,7 @@ module.exports = function( grunt ) {
     call_rollup: {
       valid:   { options: { config: "rollup.config.js" }},
       dryrun:  { options: { config: "rollup.dryrun.config.js", dryrun: true }},
+      plugins: { options: { config: "rollup.plugins.config.js" }},
       invalid: { options: { }}
     }
   });

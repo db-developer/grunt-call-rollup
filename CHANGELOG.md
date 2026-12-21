@@ -92,6 +92,16 @@ This file records every change that affects users of the package, including chan
 - Removed the field `engineStrict` from `package.json`; npm has ignored it
   since npm 3. `engines.node` stays at `>=24` (#72)
 
+### Fixed
+
+- The task closes every bundle after writing its outputs, as `rollup -c`
+  does, so the `closeBundle` hooks of Rollup plugins run. The bundle is
+  closed after all of its outputs have been written, also if one of them
+  fails. If closing fails, the task fails with
+  `Rollup could not close the bundle`; if writing failed before, the message
+  is `Rollup could not close the bundle after writing it failed: <message>`.
+  The error that caused it is attached as `cause` (#95)
+
 ## [2.0.0] - 2026-12-10
 
 ### Added
