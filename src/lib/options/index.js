@@ -1,10 +1,7 @@
 /**
  * lib/options/index.js: grunt-call-rollup
  * 
- * Aggregated options API for `grunt-call-rollup`.
- *
- * This module exposes the public option-related functions that are
- * intended for external consumption.
+ * Interface of the options modules.
  *
  * @module grunt-call-rollup/options
  *

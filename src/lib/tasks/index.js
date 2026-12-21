@@ -1,11 +1,8 @@
 /**
  * lib/tasks/index.js: grunt-call-rollup
  *
- * Aggregated tasks API for `grunt-call-rollup`.
+ * Interface of the tasks modules.
  *
- * This module exposes the public task-related functions that are
- * intended for external consumption.
- * 
  * @module grunt-call-rollup/tasks
  *
  *//*

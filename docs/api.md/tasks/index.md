@@ -4,10 +4,7 @@
 ## grunt-call-rollup/tasks
 > lib/tasks/index.js: grunt-call-rollup
 > 
-> Aggregated tasks API for `grunt-call-rollup`.
-> 
-> This module exposes the public task-related functions that are
-> intended for external consumption.
+> Interface of the tasks modules.
 
 
 <br><a name="module_grunt-call-rollup/tasks.registerMultiTask"></a>
