@@ -2,22 +2,33 @@
 
 [\[BOTTOM\]](#001---2024-08-26) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
-All notable changes to this project will be documented in this file.
+This file records every change that affects users of the package, including changes to what its documentation says. Changes to files that only concern the repository, updates of devDependencies and pure revisions of the documentation (typos, style, rewording) are not recorded. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with the deviations listed in [docs/design-decisions.md](docs/design-decisions.md); versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased] - \<date\>
 
 ### Added
 
-- `docs/obsidian.md` explains the Obsidian vault and its plugins; the
-  plugin folders carry their license texts (#39)
+- No additions yet
 
 ### Changed
 
 - No changes yet
 
+### Deprecated
+
+- No deprecations yet
+
+### Removed
+
+- No removals yet
+
 ### Fixed
 
 - No fixes yet
+
+### Security
+
+- No security fixes yet
 
 ## [3.0.0] - \<date\>
 
@@ -30,15 +41,14 @@ All notable changes to this project will be documented in this file.
   Node.js 24, Grunt versions before 1.3.0 report
   `nodeUtil.isError is not a function` instead of the reason, e.g. for a
   target that does not exist (#70)
-- `docs/grunt.md` follows the latest template version: a task table, why
-  tests fail on outdated dependencies and how to resolve it, why the build
-  bundles the entry module with Rollup, the tested platforms, the rule for
-  system-neutral paths and the supported Node.js versions (#48, #41)
 - The package no longer contains `AGENTS.md`, `CODE_OF_CONDUCT.md` and
   `docs/`: they address contributors and coding agents that work on the
   repository, and the API pages document internal modules that the package
   ships only as a bundle. The links from `README.md` lead to the
   repository (#85)
+- `CHANGELOG.md` follows the current template: the introduction says what
+  is recorded, and `[Unreleased]` holds a placeholder for each category of
+  Keep a Changelog (#47)
 
 ## [2.0.0] - 2026-12-10
 
@@ -138,4 +148,4 @@ Initial version
 
 [\[TOP\]](#changelog) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[API\]](docs/api.index.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
-<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-17 21:44" } -->
