@@ -1,6 +1,6 @@
 {
   "name": "grunt-call-rollup",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "run rollup bundler from grunt",
   "author": "Dirk Brenckmann <db.developer@gmx.de>",
   "license": "MIT",
