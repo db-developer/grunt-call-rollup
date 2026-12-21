@@ -108,6 +108,12 @@ Grunt passes the options on without checking them; the task checks them
 before it does any work. A target can reset an option of the task level
 with `null`. Keys the task does not know are ignored.
 
+Functions are not supported as option values, neither as an option nor
+inside one. A Grunt configuration is data: a configuration in a `*.json`
+file cannot hold a function, and no option of this task needs one.
+Rollup gets `override` as its command-line options, which are strings:
+a function cannot be passed on as part of a command line.
+
 #### config
 
 The path of the Rollup configuration file. It is required and has no

@@ -30,6 +30,14 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [3.0.1] - \<date\>
+
+### Changed
+
+- The README states that functions are not supported as option values:
+  a Grunt configuration is data, and Rollup gets `override` as its
+  command-line options, which are strings (#112)
+
 ## [3.0.0] - 2026-12-21
 
 ### Added
