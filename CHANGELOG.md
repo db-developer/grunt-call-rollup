@@ -32,8 +32,35 @@ This file records every change that affects users of the package, including chan
 
 ## [3.0.0] - \<date\>
 
+### Added
+
+- The environment variable `DRYRUN` switches on a dry run when the option
+  `dryrun` is not set: `"true"` or `"false"`; not set or `""` counts as not
+  set. The option has priority, so `dryrun: false` runs Rollup also with
+  `DRYRUN=true` (#89)
+
 ### Changed
 
+- **Breaking:** the task checks its options before it does any work, as
+  documented in the README section Options (#89):
+  - `config` is required and has no default (before: `false`). Not set,
+    `undefined`, `null`, `false`, `""` and every other value that is not a
+    non-empty string make the task fail with
+    `TypeError: Invalid value for option 'config': expected a non-empty string, got <value>`
+  - `dryrun` accepts only `true` and `false`; `null` and `undefined` count
+    as not set. Other values, also `"true"`, made the task run Rollup and
+    now make it fail with
+    `TypeError: Invalid value for option 'dryrun': expected true or false, got <value>`.
+    An invalid `DRYRUN` fails with
+    `TypeError: Invalid value for environment variable 'DRYRUN': expected "true" or "false", got <value>`
+  - `override` is passed on to Rollup unchanged; `null` counts as not set.
+    Values that are not a plain object are no longer rejected by the task:
+    Rollup decides about them
+  - The README describes `override` as Rollup's command-line options
+- The loaded Rollup configuration is serialized for the log only with
+  `dryrun` or `--verbose`. A configuration that cannot be shown (e.g. one
+  with a cycle) no longer makes the task fail; the log says that it cannot
+  be shown (#89)
 - **Breaking:** requires Grunt 1.3.0 or later. `grunt` and `rollup` are
   declared as peer dependencies, open upwards (`>=1.3.0`, `>=4.0.0`): your
   project chooses their versions; npm installs them if they are missing.

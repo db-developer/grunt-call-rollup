@@ -12,6 +12,7 @@
  *  Issues:
  *  - #74 ci: build and publish the package in separate jobs
  *  - #75 ci: test the packed plugin and the lowest supported Grunt version
+ *  - #89 feat!: validate the task options as the strict grunt plugin conventions define
  *
  *  © 2026, db-developer.
  *  Licensed under the MIT license.
@@ -70,13 +71,20 @@ const STAGES = {
 /**
  *  Runs a target of the task call_rollup in an empty project.
  *
- *  @param  {string} cwd    the directory of the empty project
- *  @param  {string} target the target of call_rollup
+ *  The environment variable DRYRUN of the test run is not passed on; the
+ *  caller sets it with 'dryrun' (#89).
+ *
+ *  @param  {string} cwd      the directory of the empty project
+ *  @param  {string} target   the target of call_rollup
+ *  @param  {string} [dryrun] the value of DRYRUN for the run; not set if omitted
  *  @returns {{status: number, output: string}} exit code and the output
  */
-function runGrunt( cwd, target ) {
+function runGrunt( cwd, target, dryrun ) {
+  const env = { ...process.env };
+  delete env.DRYRUN;
+  if ( dryrun !== undefined ) { env.DRYRUN = dryrun; }
   const result = spawnSync( process.execPath, [ "run.js", `call_rollup:${ target }` ],
-                            { cwd, encoding: "utf8" });
+                            { cwd, env, encoding: "utf8" });
   return { status: result.status, output: `${ result.stdout }${ result.stderr }` };
 }
 
@@ -102,6 +110,13 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       });
     }
 
+    // runs before target 'valid', which writes 'output/' (#89)
+    it( "Target 'valid' with DRYRUN=true should succeed without writing its output directory", () => {
+      const result = runGrunt( cwd, "valid", "true" );
+      expect( result.status ).to.be( 0 );
+      expect( fs.existsSync( path.join( cwd, "output" ))).to.be( false );
+    });
+
     it( "Target 'valid' should bundle the input into 'output/index.js'", () => {
       const result = runGrunt( cwd, "valid" );
       expect( result.status ).to.be( 0 );
@@ -120,7 +135,7 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
     it( "Target 'invalid' (no option 'config') should fail with the reason", () => {
       const result = runGrunt( cwd, "invalid" );
       expect( result.status ).not.to.be( 0 );
-      expect( result.output ).to.contain( "Parameter 'config' does not specify a rollup config file" );
+      expect( result.output ).to.contain( "Invalid value for option 'config': expected a non-empty string, got undefined" );
     });
 
     it( "Target 'missing' should fail with the message of Grunt", () => {
