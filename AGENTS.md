@@ -53,7 +53,8 @@ Node.js 24 or later is required.
 
 - `npx grunt test`: `check_outdated`, ESLint, `clean:test` (removes
   `src/test/tmp/`), `mkdir` (`build/`, `dist/`, `src/test/tmp/`),
-  `copy:test`, then `nyc_mocha` on `src/test/**/*.spec.js`. Tests and
+  `copy:test`, then `nyc_mocha:test_and_coverage` on
+  `src/test/lib/**/*.spec.js`. Tests and
   coverage run in one pass.
 - `npx grunt coverage`: the same chain without `check_outdated`, and `clean`
   runs all targets (removes `build/`, `dist/coverage/`, `src/test/tmp/` and
@@ -65,6 +66,11 @@ Node.js 24 or later is required.
 - `npx grunt dist`: `clean:dist` removes `dist/*.tgz`, then `call_npm:pack`
   runs `npm pack ./build --pack-destination ./dist`. Run `build` first: it
   creates `dist/`, which `npm pack` does not create.
+- `npx grunt test_package`: runs `dist`, installs the `.tgz` with the
+  current and with the lowest supported `grunt` and `rollup` into
+  `src/test/tmp/package/current/` and `.../lowest/`, and runs the tests in
+  `src/test/package/` there (see `docs/grunt.md`, "Testing"). Run `build`
+  first. It needs network access. The CI and the release workflow run it.
 
 ## Testing Guidelines
 
