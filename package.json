@@ -30,12 +30,10 @@
     "rollup"
   ],
   "files": [
-    "docs",
-    "tasks",
-    "lib",
-    "AGENTS.md",
     "AI.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "tasks",
+    "lib"
   ],
   "bugs": {
     "url": "https://github.com/db-developer/grunt-call-rollup/issues"
