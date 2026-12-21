@@ -1,12 +1,15 @@
 /**
- * lib/options/index.js: grunt-call-rollup
- * 
- * Interface of the options modules.
+ *  src/lib/options/index.js: grunt-call-rollup
  *
- * @module grunt-call-rollup/options
+ *  Interface of the options modules.
+ *
+ *  @module grunt-call-rollup/options
  *
  *//*
- *  © 2024, db-developer.
+ *  © 2024 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

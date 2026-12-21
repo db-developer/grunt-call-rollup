@@ -1,15 +1,18 @@
 /**
- * lib/tasks/callrollup.js: grunt-call-rollup
- * 
- * Implements the core logic of the `call_rollup` Grunt multitask.
+ *  src/lib/tasks/callrollup.js: grunt-call-rollup
  *
- * This module provides functions for loading Rollup, reading config files,
- * preparing task options, executing Rollup bundles, and registering the task.
+ *  Implements the core logic of the `call_rollup` Grunt multitask.
  *
- * @module grunt-call-rollup/tasks/callrollup
+ *  This module provides functions for loading Rollup, reading config files,
+ *  preparing task options, executing Rollup bundles, and registering the task.
+ *
+ *  @module grunt-call-rollup/tasks/callrollup
  *
  *//*
- *  © 2024, db-developer.
+ *  © 2024 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

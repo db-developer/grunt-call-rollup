@@ -1,10 +1,16 @@
 /**
- * lib/options/callrollup.js: grunt-call-rollup
+ *  src/lib/options/callrollup.js: grunt-call-rollup
  *
- * @module grunt-call-rollup/options/callrollup
+ *  Reads and validates the options of the task and converts them into the
+ *  options object used for executing Rollup.
+ *
+ *  @module grunt-call-rollup/options/callrollup
  *
  *//*
- *  © 2024, db-developer.
+ *  © 2024 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

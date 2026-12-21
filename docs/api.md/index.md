@@ -2,10 +2,10 @@
 <br><a name="module_grunt-call-rollup"></a>
 
 ## grunt-call-rollup
-> lib/index.js: grunt-call-rollup
+> src/lib/index.js: grunt-call-rollup
 > 
-> Package interface of grunt-call-rollup.
-> All static members of this module are available for 3rd party access.
+>  Entry module of the bundle, loaded by `tasks/tasks.js`.
+>  It is not part of the public interface.
 
 
 <br><a name="module_grunt-call-rollup.registerMultiTask"></a>

@@ -1,6 +1,19 @@
 /**
- *  © 2024, slashtasks.org.
+ *  src/test/lib/03.09.tasks.index.spec.js: grunt-call-rollup
+ *
+ *  Tests for lib/tasks/index.js
+ *
+ *//*
+ *  © 2024 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+"use strict";
+
 const expect    = require( "expect.js"   );
 const constants = require( "./00.00.constants" );
 

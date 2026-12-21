@@ -2,7 +2,10 @@
 <br><a name="module_grunt-call-rollup/options/callrollup"></a>
 
 ## grunt-call-rollup/options/callrollup
-> lib/options/callrollup.js: grunt-call-rollup
+> src/lib/options/callrollup.js: grunt-call-rollup
+> 
+>  Reads and validates the options of the task and converts them into the
+>  options object used for executing Rollup.
 
 
 * [grunt-call-rollup/options/callrollup](#module_grunt-call-rollup/options/callrollup)

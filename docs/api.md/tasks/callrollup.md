@@ -2,12 +2,12 @@
 <br><a name="module_grunt-call-rollup/tasks/callrollup"></a>
 
 ## grunt-call-rollup/tasks/callrollup
-> lib/tasks/callrollup.js: grunt-call-rollup
+> src/lib/tasks/callrollup.js: grunt-call-rollup
 > 
-> Implements the core logic of the `call_rollup` Grunt multitask.
+>  Implements the core logic of the `call_rollup` Grunt multitask.
 > 
-> This module provides functions for loading Rollup, reading config files,
-> preparing task options, executing Rollup bundles, and registering the task.
+>  This module provides functions for loading Rollup, reading config files,
+>  preparing task options, executing Rollup bundles, and registering the task.
 
 
 * [grunt-call-rollup/tasks/callrollup](#module_grunt-call-rollup/tasks/callrollup)

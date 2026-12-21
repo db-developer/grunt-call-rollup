@@ -2,9 +2,9 @@
 <br><a name="module_grunt-call-rollup/tasks"></a>
 
 ## grunt-call-rollup/tasks
-> lib/tasks/index.js: grunt-call-rollup
+> src/lib/tasks/index.js: grunt-call-rollup
 > 
-> Interface of the tasks modules.
+>  Interface of the tasks modules.
 
 
 <br><a name="module_grunt-call-rollup/tasks.registerMultiTask"></a>

@@ -2,7 +2,9 @@
 <br><a name="module_grunt-call-rollup/constants"></a>
 
 ## grunt-call-rollup/constants
-> lib/constants.js: grunt-call-rollup
+> src/lib/constants.js: grunt-call-rollup
+> 
+>  Name and description of the Grunt task.
 
 
 * [grunt-call-rollup/constants](#module_grunt-call-rollup/constants)
