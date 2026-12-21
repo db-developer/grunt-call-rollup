@@ -36,12 +36,13 @@ configuration and writes every output.
   minified, inline source map; `fs` and `path` stay external).
   `src/tasks/*.js` is copied into `build/tasks/`, together with the root
   documentation files, `LICENSE`, `docs/` and a `build/package.json` without
-  `devDependencies`, `peerDependencies` and `scripts`.
+  `devDependencies` and `scripts`; it keeps `peerDependencies`.
 - Instead of the base rule: the package still contains `AGENTS.md` and
   `docs/` (see `files` in `package.json`).
 - There are no runtime dependencies: the consuming project provides
-  `rollup` (and the Rollup plugins its configuration uses). In this
-  repository `rollup` is a devDependency.
+  `rollup` (and the Rollup plugins its configuration uses). `grunt`
+  (`>=1.3.0`) and `rollup` (`>=4.0.0`) are peer dependencies, open upwards,
+  and also devDependencies.
 - The root folder of this repository is an Obsidian vault (see
   [docs/obsidian.md](docs/obsidian.md)). Move and rename its notes through
   Obsidian, so that links stay intact.
