@@ -19,11 +19,17 @@ All notable changes to this project will be documented in this file.
 
 - No fixes yet
 
-## [2.0.1] - \<date\>
+## [3.0.0] - \<date\>
 
 ### Changed
 
-- No changes yet
+- **Breaking:** requires Grunt 1.3.0 or later. `grunt` and `rollup` are
+  declared as peer dependencies, open upwards (`>=1.3.0`, `>=4.0.0`): your
+  project chooses their versions; npm installs them if they are missing.
+  Newer versions, also new major versions, are allowed but not tested. On
+  Node.js 24, Grunt versions before 1.3.0 report
+  `nodeUtil.isError is not a function` instead of the reason, e.g. for a
+  target that does not exist (#70)
 
 ## [2.0.0] - 2026-12-10
 

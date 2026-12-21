@@ -33,8 +33,22 @@ Integrate Rollup builds directly into Grunt processes using the Rollup JavaScrip
 ## Requirements
 
 - Node.js \>= 24
-- Grunt 1.x
-- Rollup 4, installed in the consuming project (`npm install rollup --save-dev`)
+- Grunt \>= 1.3.0
+- [Rollup](https://www.npmjs.com/package/rollup) \>= 4.0.0
+
+Grunt and Rollup are peer dependencies: your project chooses their
+versions, and npm installs them if they are missing. The lower bounds
+above are the oldest versions this plugin was tested with. Newer versions,
+also new major versions, are allowed but not tested; you use them at your
+own risk. If a newer Rollup offers an option that this plugin does not
+know, set it in your Rollup configuration file (option `config`) or pass
+it with the option `override` (see [usage](#usage)): both reach Rollup
+unchanged.
+
+If Grunt reports `nodeUtil.isError is not a function`, e.g. for a target
+that does not exist, your lockfile contains an old version of Grunt's
+package `grunt-legacy-util`. Run `npm update grunt-legacy-util` to get at
+least version 2.0.2, which supports the current Node.js.
 
 ## Getting started
 
@@ -128,10 +142,10 @@ Changes are classified as follows:
 - **Major:** removing or renaming the task or an option; changing a
   documented default; making the task fail where it succeeded before, or
   the other way round; raising the minimum Node.js, Grunt or Rollup
-  version.
+  version (the lower bound of a peer dependency); moving a package from
+  `dependencies` to `peerDependencies`.
 - **Minor:** new options, additional accepted values for an option;
-  support for a new major version of Rollup; marking an option as
-  deprecated without removing it.
+  marking an option as deprecated without removing it.
 - **Patch:** bug fixes that restore documented behavior; documentation;
   internal changes in `src/lib/` and changes to build and tests that leave
   the public interface unchanged; updates of `devDependencies`.
