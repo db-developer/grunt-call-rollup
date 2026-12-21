@@ -14,11 +14,15 @@ apply to all Grunt projects; topics are matched by the name of their heading.
 `grunt-call-rollup` is a Grunt plugin written in CommonJS JavaScript. It
 provides the multi-task `call_rollup`, which runs the Rollup bundler
 through its JavaScript API. Its options are `config` (path to a Rollup
-configuration file, default `false`), `override` (an object passed to
-Rollup's `loadConfigFile` as command-line overrides) and `dryrun` (only
-logs the loaded configuration). The task loads the configuration with
+configuration file, required), `override` (passed to Rollup's
+`loadConfigFile` as command-line options) and `dryrun` (only logs the
+loaded configuration; also switched on by the environment variable
+`DRYRUN`). Their values and errors are described in the README section
+[Options](README.md#options); `src/lib/options/callrollup.js` checks them
+before the task does any work. The task loads the configuration with
 `rollup/loadConfigFile`, then calls `rollup.rollup()` for every
-configuration and writes every output.
+configuration, writes every output and closes the bundle, so that the
+`closeBundle` hooks of the plugins run.
 
 - It is published to npm as `grunt-call-rollup`. Consuming projects load it
   with `grunt.loadNpmTasks()`.
@@ -33,7 +37,9 @@ configuration and writes every output.
   and runs it with this configuration to get a real Grunt task object. The
   `config` path in it is a placeholder. Do not change it.
 - Rollup bundles `src/lib/index.js` into `build/lib/index.js` (CommonJS,
-  minified, inline source map; `fs` and `path` stay external).
+  minified, inline source map; `fs`, `path` and `node:util` stay external:
+  a new Node.js built-in in `src/lib/` needs an entry under `external` in
+  `.config/grunt/rollup.js`).
   `src/tasks/*.js` is copied into `build/tasks/`; `AI.md`, `CHANGELOG.md`,
   `LICENSE` and `README.md` are copied into `build/`, which also gets a
   `build/package.json` without `devDependencies` and `scripts`; it keeps
