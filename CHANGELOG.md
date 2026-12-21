@@ -52,6 +52,11 @@ This file records every change that affects users of the package, including chan
 - `AI.md` follows the current template: it lists GitHub Copilot and Ollama
   among the AI tools and plugins used (#49)
 
+### Removed
+
+- Removed the field `engineStrict` from `package.json`; npm has ignored it
+  since npm 3. `engines.node` stays at `>=24` (#72)
+
 ## [2.0.0] - 2026-12-10
 
 ### Added
