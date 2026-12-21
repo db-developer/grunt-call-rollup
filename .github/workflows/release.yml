@@ -1,10 +1,13 @@
 # Release workflow (npm library, built with Grunt).
-# Runs when a GitHub release is published. It fails when the version in
-# package.json does not match the release tag, or when this version is
-# already on npm. It then runs the tests (including check_outdated and
-# ESLint), the coverage run with its 100 % thresholds, the API
-# documentation and the build, packs build/ into dist/ and publishes
-# exactly this package to npm with the NPM_TOKEN secret.
+# Runs when a GitHub release is published. The job "build" fails when the
+# version in package.json does not match the release tag, or when this
+# version is already on npm. It then runs the tests (including
+# check_outdated, ESLint and the 100 % coverage thresholds) and the build,
+# packs build/ into dist/ and tests the packed plugin in an empty project,
+# with the current and with the lowest supported versions of grunt and
+# rollup (grunt test_package). The job "publish" starts only after "build"
+# has succeeded. It installs no dependencies and publishes exactly the
+# packed file to npm with npm trusted publishing.
 
 name: Release
 
@@ -12,8 +15,11 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -24,7 +30,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24.x
-          registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
 
       - name: Install dependencies
         run: npm ci
@@ -42,26 +48,49 @@ jobs:
             echo "$name@$version is already published on npm"; exit 1
           fi
 
-      - name: Run tests (check_outdated, ESLint, mocha)
+      - name: Run tests including coverage (check_outdated, ESLint, mocha)
         run: npx grunt test
-
-      - name: Run tests including coverage
-        run: npx grunt coverage
-
-      - name: Generate API documentation
-        run: npx grunt docs
 
       - name: Build
         run: npx grunt build
 
-      - name: Pack build/ into dist/
-        run: npx grunt dist
+      - name: Pack build/ into dist/ and test the packed plugin
+        run: npx grunt test_package
+
+      - name: Upload the package
+        uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: dist/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+          registry-url: https://registry.npmjs.org/
+          package-manager-cache: false
+
+      - name: Download the package
+        uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: dist
 
       - name: Publish to npm
-        run: |
-          name=$(node -p "require('./package.json').name")
-          version=$(node -p "require('./package.json').version")
-          # "./" keeps npm from reading "dist/<file>" as a GitHub repository
-          npm publish "./dist/$name-$version.tgz"
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          # the file name follows from the repository and the release tag
+          # "./" keeps npm from reading "dist/<file>" as a GitHub repository
+          npm publish "./dist/${GITHUB_REPOSITORY#*/}-${TAG#v}.tgz"
