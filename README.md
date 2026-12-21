@@ -106,7 +106,7 @@ module.exports = function ( grunt, options ) {
 
 Grunt passes the options on without checking them; the task checks them
 before it does any work. A target can reset an option of the task level
-with `null`. Keys the task does not know are ignored.
+with `null`. Keys the task does not know are ignored. Functions are not supported as option values (neither as an option nor inside arrays or objects).
 
 #### config
 
