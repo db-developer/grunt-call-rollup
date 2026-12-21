@@ -77,8 +77,9 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
   });
 
   describe( "Testing function 'readConfig' of module 'callrollup'", () => {
-    it( "should be callable without parameters and get rejected", ( done ) => {
-        const errmsg = "Parameter 'config' does not specify a rollup config file";
+    // the options module validates 'config' (#89); Rollup rejects a missing path itself
+    it( "should be callable without parameters and get rejected by Rollup", ( done ) => {
+        const errmsg = "The \"path\" argument must be of type string";
         expect(() => { tasks.readConfig()
                             .then(( value ) => { done( new Error( "Should be rejected!" )); },
                                   ( error ) => {
@@ -90,14 +91,11 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
                             .catch(( error ) => { done( error ); });
                      }).not.to.throwException(/* ( error ) => { console.error( error )} */);
     });
-    it( "should be callable with parameter 'config' and 'cmdline' {string} and get rejected", ( done ) => {
-        const errmsg = "Parameter 'cmdline' must be of type {undefined|null|object}";
-        expect(() => { tasks.readConfig( undefined, `${ cfgdir }/rollup.test.0.config.js`, "blubb" )
-                            .then(( value ) => { done( new Error( "Should be rejected!" )); },
-                                  ( error ) => {
-                                    // console.log( error.message );
-                                    expect( error ).to.be.an( Error );
-                                    expect( error.message.startsWith( errmsg )).to.be.ok();
+    // 'override' is not checked (#89): Rollup merges it as its command-line options
+    it( "should pass parameter 'cmdline' {object} on to Rollup and resolve", ( done ) => {
+        expect(() => { tasks.readConfig( undefined, `${ cfgdir }/rollup.test.0.config.js`, { treeshake: false })
+                            .then(( value ) => {
+                                    expect( value.options[ 0 ].treeshake ).to.be( false );
                                     done();
                              })
                             .catch(( error ) => { done( error ); });
@@ -105,16 +103,6 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
     });
     it( "should be callable with parameter 'config' and resolve", ( done ) => {
         expect(() => { tasks.readConfig( undefined, `${ cfgdir }/rollup.test.0.config.js`, undefined )
-                            .then(( value ) => { 
-                                    // console.log( value );
-                                    expect( value ).to.be.an( Object );
-                                    done();
-                             })
-                            .catch(( error ) => { done( error ); });
-                     }).not.to.throwException(/* ( error ) => { console.error( error )} */);
-    });
-    it( "should be callable with parameter 'config' and 'cmdline' {null} and resolve", ( done ) => {
-        expect(() => { tasks.readConfig( undefined, `${ cfgdir }/rollup.test.0.config.js`, null )
                             .then(( value ) => { 
                                     // console.log( value );
                                     expect( value ).to.be.an( Object );
@@ -139,14 +127,15 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
                             .catch(( error ) => { done( error ); });
                      }).not.to.throwException(/* ( error ) => { console.error( error )} */);
     });
-    it( "should be callable with parameter 'obj' { } and get rejected", ( done ) => {
-        const errmsg  = "execute: Missing property 'obj.config'.";
+    // the options module validates 'config' (#89); Rollup rejects a missing path itself
+    it( "should be callable with parameter 'obj' { } and get rejected by Rollup", ( done ) => {
+        const errmsg  = "The \"path\" argument must be of type string";
         expect(() => { tasks.execute( undefined, undefined, { })
                             .then(( value ) => { done( new Error( "Should be rejected!" )); },
                                   ( error ) => {
                                     // console.log( error );
                                     expect( error ).to.be.an( Error );
-                                    expect( error.message === errmsg ).to.be.ok();
+                                    expect( error.message.startsWith( errmsg )).to.be.ok();
                                     done();
                              })
                             .catch(( error ) => { done( error ); });
@@ -189,6 +178,66 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
                             .then((  value ) => { done( )})
                             .catch(( error ) => { done( error ); });
                      }).not.to.throwException(/* ( error ) => { console.error( error )} */);
+    });
+  });
+
+  describe( "Testing the log message of function 'execute' of module 'callrollup' (#89)", () => {
+    const LOGINTRO = "Will execute: rollup with config";
+    const NOTBUILT = `${ LOGINTRO } (the configuration cannot be shown:`;
+    const valid    = `${ cfgdir }/rollup.test.1.config.js`;
+    const cyclic   = `${ cfgdir }/rollup.test.2.config.js`;
+
+    // grunt stub: records the messages of grunt.log.ok and grunt.verbose.ok, '--verbose' as given
+    function gruntstub( verbose ) {
+      const logged = { ok: [ ], verbose: [ ]};
+      return {
+        logged,
+        option:  ( name ) => (( name === "verbose" ) ? verbose : undefined ),
+        log:     { ok: ( msg ) => { logged.ok.push( msg ); }, error: () => { }},
+        verbose: { ok: ( msg ) => { logged.verbose.push( msg ); }}
+      };
+    }
+
+    it( "should log nothing without 'dryrun' and '--verbose'", async () => {
+        const grunt = gruntstub( false );
+        await tasks.execute( grunt, undefined, { config: valid });
+        expect( grunt.logged ).to.eql({ ok: [ ], verbose: [ ]});
+    });
+    it( "should log the configuration with '--verbose'", async () => {
+        const grunt = gruntstub( true );
+        await tasks.execute( grunt, undefined, { config: valid });
+        expect( grunt.logged.ok      ).to.eql([ ]);
+        expect( grunt.logged.verbose ).to.have.length( 1 );
+        expect( grunt.logged.verbose[ 0 ].startsWith( `${ LOGINTRO } {` )).to.be( true );
+    });
+    it( "should log the configuration with 'dryrun'", async () => {
+        const grunt = gruntstub( false );
+        const obj   = { config: valid, dryrun: true };
+        expect( await tasks.execute( grunt, undefined, obj )).to.be( obj );
+        expect( grunt.logged.ok      ).to.have.length( 1 );
+        expect( grunt.logged.ok[ 0 ].startsWith( `${ LOGINTRO } {` )).to.be( true );
+        expect( grunt.logged.verbose ).to.eql([ ]);
+    });
+    it( "should run Rollup for a configuration that cannot be shown, without 'dryrun' and '--verbose'", async () => {
+        const grunt = gruntstub( false );
+        const value = await tasks.execute( grunt, undefined, { config: cyclic });
+        expect( value.rollup ).to.be.a( "function" );
+        expect( grunt.logged ).to.eql({ ok: [ ], verbose: [ ]});
+    });
+    it( "should log that the configuration cannot be shown and run Rollup, with '--verbose'", async () => {
+        const grunt = gruntstub( true );
+        const value = await tasks.execute( grunt, undefined, { config: cyclic });
+        expect( value.rollup ).to.be.a( "function" );
+        expect( grunt.logged.verbose ).to.have.length( 1 );
+        expect( grunt.logged.verbose[ 0 ].startsWith( NOTBUILT )).to.be( true );
+        expect( grunt.logged.verbose[ 0 ] ).to.contain( "circular structure" );
+    });
+    it( "should log that the configuration cannot be shown and succeed, with 'dryrun'", async () => {
+        const grunt = gruntstub( false );
+        const obj   = { config: cyclic, dryrun: true };
+        expect( await tasks.execute( grunt, undefined, obj )).to.be( obj );
+        expect( grunt.logged.ok ).to.have.length( 1 );
+        expect( grunt.logged.ok[ 0 ].startsWith( NOTBUILT )).to.be( true );
     });
   });
 

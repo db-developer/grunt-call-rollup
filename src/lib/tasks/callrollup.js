@@ -31,12 +31,10 @@ function _init_STRINGS() {
 
   return {
     ERROR_MSG_MISSING_OBJ:        `${ execute }: ${ missingproperty } 'obj'.`,
-    ERROR_MSG_MISSING_CONFIG:     `${ execute }: ${ missingproperty } 'obj.config'.`,
-    ERROR_MSG_PARAMETER_CMDLINE:  "Parameter 'cmdline' must be of type {undefined|null|object}",
-    ERROR_MSG_PARAMETER_CONFIG:   `Parameter '${ config }' does not specify a ${ rollup } ${ config } file`,
     LOGINTRO:                     `Will ${ execute }: ${ rollup } with ${ config }`,
+    NOTSHOWN:                     "the configuration cannot be shown",
     PACKAGE:                      `${ rollup }`,
-    STRING:                       "string"
+    VERBOSE:                      "verbose"
   };
 }
 
@@ -78,7 +76,10 @@ module.exports.getPackage = async function getPackage(grunt, pkg = _STRINGS.PACK
  *  override configuration entries.
  *
  *  All warnings emitted by Rollup during config loading are flushed.
- * 
+ *
+ *  Both parameters are passed to Rollup unchanged: the options module has
+ *  validated `config`, and Rollup decides about `cmdline` (#89).
+ *
  *  @async
  *  @function module:grunt-call-rollup/tasks/callrollup.readConfig
  *  @param {grunt} grunt - The Grunt runtime instance, used for logging errors.
@@ -86,21 +87,10 @@ module.exports.getPackage = async function getPackage(grunt, pkg = _STRINGS.PACK
  *  @param {Object} [cmdline] - Optional command-line overrides for configuration.
  *  @returns {Promise<{options: Object[], warnings: Object}>} Resolves with
  *          the loaded configuration and warnings object.
- *  @throws {Error} If `config` is invalid or `cmdline` is not an object/null/undefined.
+ *  @throws {Error} If Rollup cannot load the configuration.
  */
 module.exports.readConfig = async function readConfig(grunt, config, cmdline) {
-  if (config === false || !(typeof config === "string" || config instanceof String)) {
-    throw new Error(_STRINGS.ERROR_MSG_PARAMETER_CONFIG);
-  }
-
   const { loadConfigFile } = await module.exports.getPackage(grunt, "rollup/loadConfigFile");
-
-  if (cmdline !== undefined && cmdline !== null && Object.getPrototypeOf(cmdline) !== Object.prototype) {
-    throw new Error(_STRINGS.ERROR_MSG_PARAMETER_CMDLINE);
-  }
-
-  // normalize cmdline
-  cmdline = cmdline === null ? undefined : cmdline;
 
   const { options, warnings } = await loadConfigFile(config, cmdline);
   warnings.flush();
@@ -109,45 +99,63 @@ module.exports.readConfig = async function readConfig(grunt, config, cmdline) {
 }
 
 /**
+ *  Builds the log message of the loaded Rollup configuration.
+ *
+ *  `JSON.stringify` drops the functions of the configuration. If it fails
+ *  (e.g. for a configuration with a cycle), the message says that the
+ *  configuration cannot be shown, and why; the task goes on (#89).
+ *
+ *  @ignore
+ *  @param   {Object[]} options   The loaded Rollup configuration
+ *  @param   {Object}   warnings  The warnings object of `loadConfigFile`
+ *  @returns {string}             The log message
+ */
+function _logmessage( options, warnings ) {
+  try   { return `${ _STRINGS.LOGINTRO } ${ JSON.stringify({ options, warnings }) }`; }
+  catch ( error ) { return `${ _STRINGS.LOGINTRO } (${ _STRINGS.NOTSHOWN }: ${ error.message })`; }
+}
+
+/**
  * Executes the Rollup bundler using the provided task options.
  *
  * This function performs the following steps:
- *   1. Validates the presence of the `obj` wrapper and its `config`.
+ *   1. Validates the presence of the `obj` wrapper; its properties have
+ *      been validated by the options module (#89).
  *   2. Loads the Rollup configuration via `readConfig`.
- *   3. Logs the configuration and any warnings.
- *   4. If `dryrun` is true, only logs the execution plan.
- *   5. Otherwise, loads the Rollup package and executes each bundle.
+ *   3. If `dryrun` is true, only logs the loaded configuration.
+ *   4. Otherwise, logs it with `--verbose`, loads the Rollup package and
+ *      executes each bundle.
+ *
+ * The log message is built only when it is logged. If it cannot be built,
+ * it says so, and the task goes on (#89).
  *
  *  @async
  *  @function module:grunt-call-rollup/tasks/callrollup.execute
  *  @param {grunt} grunt - The Grunt runtime instance for logging.
  *  @param {grunt.task} task - The current Grunt task instance.
  *  @param {Object} obj - Wrapper object containing `config`, `override`, and `dryrun` properties.
- *  @param {string|boolean} obj.config - Path to the Rollup config file.
+ *  @param {string} obj.config - Path to the Rollup config file.
  *  @param {Object} [obj.override] - Optional command-line overrides for the configuration.
  *  @param {boolean} [obj.dryrun=false] - If true, only prints the planned execution without running Rollup.
  *  @returns {Promise<Object>} Resolves with either the original `obj` (for dryrun) or the Rollup instance.
- *  @throws {Error} If `obj` or `obj.config` is missing, or if configuration loading fails.
+ *  @throws {Error} If `obj` is missing, or if configuration loading or Rollup fails.
  */
 module.exports.execute = async function execute(grunt, task, obj) {
   if (!obj) {
     throw new Error(_STRINGS.ERROR_MSG_MISSING_OBJ);
   }
-  if (obj.config === undefined || obj.config === null) {
-    throw new Error(_STRINGS.ERROR_MSG_MISSING_CONFIG);
-  }
 
   // Load config and get options
   const { options, warnings } = await module.exports.readConfig(grunt, obj.config, obj.override);
 
-  const logmsg = `${_STRINGS.LOGINTRO} ${JSON.stringify({ options, warnings })}`;
-
   if (obj.dryrun === true) {
-    grunt.log.ok(logmsg);
+    grunt.log.ok( _logmessage( options, warnings ));
     return obj;
   }
 
-  grunt.verbose.ok(logmsg);
+  if ( grunt.option( _STRINGS.VERBOSE )) {
+       grunt.verbose.ok( _logmessage( options, warnings ));
+  }
 
   // Load Rollup package
   const rollup = await module.exports.getPackage(grunt, _STRINGS.PACKAGE);

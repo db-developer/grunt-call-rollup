@@ -10,6 +10,9 @@
     * [.toArgs(grunt, task, [options])](api.md/options/index.md#module_grunt-call-rollup/options.toArgs) ⇒ <code>Promise.&lt;Object&gt;</code>
 * [grunt-call-rollup/options/callrollup](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup)
     * [.getOptions()](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getOptions) ⇒ <code>Object</code>
+    * [.getConfig(value)](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getConfig) ⇒ <code>string</code>
+    * [.getDryrun([value])](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getDryrun) ⇒ <code>boolean</code>
+    * [.getOverride([value])](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getOverride) ⇒ <code>\*</code>
     * [.getTaskOptions(task)](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getTaskOptions) ⇒ <code>Object</code>
     * [.toArgs(grunt, task, [options])](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.toArgs) ⇒ <code>Promise.&lt;Object&gt;</code>
 * [grunt-call-rollup/tasks](api.md/tasks/index.md#module_grunt-call-rollup/tasks)

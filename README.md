@@ -93,13 +93,91 @@ module.exports = function ( grunt, options ) {
     always: { // target 'always' of Grunt multitask 'call_rollup'
       options: {        // options of a target extend and override the task-level options
         dryrun: true,   // outputs Rollup options but does not run Rollup
-        override: {     // [optional!] a full or partial Rollup configuration which
-                        // overrides the values found in the Rollup config file
+        override: {     // [optional!] Rollup's command-line options, which
+                        // override the values found in the Rollup config file
         }
       }
     }
   };
 };
+```
+
+### Options
+
+Grunt passes the options on without checking them; the task checks them
+before it does any work. A target can reset an option of the task level
+with `null`. Keys the task does not know are ignored.
+
+#### config
+
+The path of the Rollup configuration file. It is required and has no
+default.
+
+| Value | Result |
+| --- | --- |
+| a non-empty string | Rollup loads the file; if it does not exist, Rollup fails |
+| not set, `undefined`, `null` | the task fails |
+| any other value (also `false` and `""`) | the task fails |
+
+#### override
+
+Options that Rollup merges into the loaded configuration as if they were
+given on its command line: flat keys such as `treeshake` and keys of the
+output such as `"output.format"` or `{ output: { format: "es" }}` work. The
+task does not check them; Rollup decides about them. See
+[Rollup's command-line flags](https://rollupjs.org/command-line-interface/#command-line-flags).
+
+| Value | Result |
+| --- | --- |
+| not set, `undefined`, `null` | the configuration file applies unchanged |
+| any other value | passed on to Rollup unchanged; Rollup fails if it cannot use it |
+
+#### dryrun
+
+`dryrun` only loads the Rollup configuration and logs it; Rollup does not
+build or write anything. The first of these that is set applies:
+
+1. the option `dryrun`,
+2. the environment variable `DRYRUN`,
+3. the default `false`.
+
+| Value of the option `dryrun` | Result |
+| --- | --- |
+| `true` | dry run |
+| `false` | Rollup runs, also if `DRYRUN` is `"true"` |
+| not set, `undefined`, `null` | `DRYRUN` decides |
+| any other value (also `"true"` and `"false"`) | the task fails |
+
+| Value of the environment variable `DRYRUN` | Result |
+| --- | --- |
+| `"true"` | dry run |
+| `"false"` | Rollup runs |
+| not set, `""` | the default `false`: Rollup runs |
+| any other value (`"1"`, `"yes"`, `"TRUE"`) | the task fails |
+
+`DRYRUN` is read only if the option is not set. The variable is meant for
+all db-developer Grunt plugins with a `dryrun` option, so that one
+variable sends all of them into a dry run without a change to the
+Gruntfile:
+
+```bash
+DRYRUN=true grunt call_rollup
+```
+
+A target that must always run sets the option, which wins over the
+variable:
+
+```javascript
+always: { options: { dryrun: false }}   // runs Rollup, also with DRYRUN=true
+```
+
+The option itself takes only `true` or `false`. A value from somewhere
+else, e.g. from another environment variable, is a string, and
+`Boolean( "false" )` is `true`; convert it yourself, the task rejects a
+string instead of guessing its meaning:
+
+```javascript
+options: { dryrun: process.env.ROLLUP_DRYRUN === "true" }   // only "true" switches it on
 ```
 
 ### How the task works
@@ -121,8 +199,9 @@ The public interface of the plugin is:
 
 - the task name `call_rollup` and its registration with
   `grunt.loadNpmTasks( "grunt-call-rollup" )`
-- the task options documented in section [usage](#usage) (`config`,
-  `override` and `dryrun`), together with their defaults
+- the task options documented in section [options](#options) (`config`,
+  `override` and `dryrun`), together with their defaults, the values they
+  accept, and the environment variable `DRYRUN`
 - the documented behavior: the task loads the Rollup configuration file
   with Rollup's JavaScript API as described in
   [How the task works](#how-the-task-works), applies `override`, writes

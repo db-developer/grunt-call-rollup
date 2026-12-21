@@ -50,12 +50,15 @@
 >  override configuration entries.
 > 
 >  All warnings emitted by Rollup during config loading are flushed.
+> 
+>  Both parameters are passed to Rollup unchanged: the options module has
+>  validated `config`, and Rollup decides about `cmdline` (#89).
 
 **Returns**: <code>Promise.&lt;{options: Array.&lt;Object&gt;, warnings: Object}&gt;</code> - Resolves with
          the loaded configuration and warnings object.  
 **Throws**:
 
-- <code>Error</code> If `config` is invalid or `cmdline` is not an object/null/undefined.
+- <code>Error</code> If Rollup cannot load the configuration.
 
 
 | Param | Type | Description |
@@ -71,16 +74,20 @@
 > Executes the Rollup bundler using the provided task options.
 > 
 > This function performs the following steps:
->   1. Validates the presence of the `obj` wrapper and its `config`.
+>   1. Validates the presence of the `obj` wrapper; its properties have
+>      been validated by the options module (#89).
 >   2. Loads the Rollup configuration via `readConfig`.
->   3. Logs the configuration and any warnings.
->   4. If `dryrun` is true, only logs the execution plan.
->   5. Otherwise, loads the Rollup package and executes each bundle.
+>   3. If `dryrun` is true, only logs the loaded configuration.
+>   4. Otherwise, logs it with `--verbose`, loads the Rollup package and
+>      executes each bundle.
+> 
+> The log message is built only when it is logged. If it cannot be built,
+> it says so, and the task goes on (#89).
 
 **Returns**: <code>Promise.&lt;Object&gt;</code> - Resolves with either the original `obj` (for dryrun) or the Rollup instance.  
 **Throws**:
 
-- <code>Error</code> If `obj` or `obj.config` is missing, or if configuration loading fails.
+- <code>Error</code> If `obj` is missing, or if configuration loading or Rollup fails.
 
 
 | Param | Type | Default | Description |
@@ -88,7 +95,7 @@
 | grunt | <code>grunt</code> |  | The Grunt runtime instance for logging. |
 | task | <code>grunt.task</code> |  | The current Grunt task instance. |
 | obj | <code>Object</code> |  | Wrapper object containing `config`, `override`, and `dryrun` properties. |
-| obj.config | <code>string</code>, <code>boolean</code> |  | Path to the Rollup config file. |
+| obj.config | <code>string</code> |  | Path to the Rollup config file. |
 | [obj.override] | <code>Object</code> |  | Optional command-line overrides for the configuration. |
 | [obj.dryrun] | <code>boolean</code> | <code>false</code> | If true, only prints the planned execution without running Rollup. |
 

@@ -13,7 +13,8 @@ module.exports  = function ( grunt, options ) {
 
   return {
     options: {
-      external:   [ "fs", "path" /* node packages */ ],
+      external:   [ "fs", "path", /* node packages */
+                    "node:util"   /* node built-ins */ ],
       format:     "cjs",
       plugins:    function() { return [ commonjs({ ignoreDynamicRequires: true }), terser()]; },
       sourcemap:  "inline"
