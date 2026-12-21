@@ -46,38 +46,37 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
     });
   });
 
+  // getPackage is synchronous: it returns the module or throws (#103)
   describe( "Testing function 'getPackage' of module 'callrollup'", () => {
-    it( "should be callable without parameters and resolve", ( done ) => {
-        expect(() => { tasks.getPackage()
-                            .then(( value  ) => { done()})
-                            .catch(( error ) => { done( error )});
-                     }).not.to.throwException(/* ( error ) => { console.error( error )} */);
+    const errmsg = "Cannot find module 'hurz'";
+
+    it( "should be callable without parameters and return the module 'rollup'", () => {
+        const value = tasks.getPackage();
+        expect( value ).not.to.be.a( Promise );
+        expect( value.rollup ).to.be.a( "function" );
     });
-    it( "should be callable with parameter 'pkg' and get rejected", ( done ) => {
-        const errmsg = "Cannot find module 'hurz'";
-        expect(() => { tasks.getPackage( undefined, "hurz" )
-                            .then(( value ) => { done( new Error( "Should be rejected!" )); },
-                                  ( error ) => {
-                                    // console.log( error.message );
-                                    expect( error ).to.be.an( Error );
-                                    expect( error.message.startsWith( errmsg )).to.be.ok();
-                                    done();
-                             })
-                            .catch(( error ) => { done( error ); });
-                     }).not.to.throwException(/* ( error ) => { console.error( error )} */);
+    it( "should be callable with parameter 'grunt' {null} and return the module 'rollup'", () => {
+        const value = tasks.getPackage( null );
+        expect( value ).not.to.be.a( Promise );
+        expect( value.rollup ).to.be.a( "function" );
     });
-    it( "should be callable with parameters 'grunt' and 'pkg' and get rejected", ( done ) => {
-        const errmsg = "Cannot find module 'hurz'";
-        expect(() => { tasks.getPackage( env.grunt, "hurz" )
-                            .then(( value ) => { done( new Error( "Should be rejected!" )); },
-                                  ( error ) => {
-                                    // console.log( error.message );
-                                    expect( error ).to.be.an( Error );
-                                    expect( error.message.startsWith( errmsg )).to.be.ok();
-                                    done();
-                             })
-                            .catch(( error ) => { done( error ); });
-                     }).not.to.throwException(/* ( error ) => { console.error( error )} */);
+    it( "should be callable with parameter 'pkg' and throw", () => {
+        expect(() => { tasks.getPackage( undefined, "hurz" ); }).to.throwException(( error ) => {
+          expect( error ).to.be.an( Error );
+          expect( error.message.startsWith( errmsg )).to.be.ok();
+        });
+    });
+    it( "should be callable with parameters 'grunt' {null} and 'pkg' and throw", () => {
+        expect(() => { tasks.getPackage( null, "hurz" ); }).to.throwException(( error ) => {
+          expect( error ).to.be.an( Error );
+          expect( error.message.startsWith( errmsg )).to.be.ok();
+        });
+    });
+    it( "should be callable with parameters 'grunt' and 'pkg' and throw", () => {
+        expect(() => { tasks.getPackage( env.grunt, "hurz" ); }).to.throwException(( error ) => {
+          expect( error ).to.be.an( Error );
+          expect( error.message.startsWith( errmsg )).to.be.ok();
+        });
     });
   });
 

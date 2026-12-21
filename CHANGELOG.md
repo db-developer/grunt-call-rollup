@@ -89,6 +89,9 @@ This file records every change that affects users of the package, including chan
 - `lib/index.js` is no longer minified and no longer contains an inline
   source map: the code in `node_modules` is readable, with its doc comments,
   and the file is smaller (#99)
+- The internal functions `getPackage` and `toArgs` are synchronous: they
+  do no asynchronous work, return their result directly and throw errors
+  instead of returning a rejected Promise (#103)
 
 ### Removed
 
