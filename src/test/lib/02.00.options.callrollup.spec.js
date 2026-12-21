@@ -276,71 +276,58 @@ describe( "02.00.options.callrollup.spec.js - Testing module 'lib/options/callro
     });
   });
 
+  // toArgs is synchronous: it returns the options object or throws (#103)
   describe( "Testing function 'toArgs' of module 'options/callrollup'", () => {
-    it( "should be callable without parameter 'grunt' {grunt} but get rejected", ( done ) => {
-        const errmsg  = "callrollup.js - Function 'toArgs': missing parameter 'grunt'.";
-        expect(() => { callrollup.toArgs()
-                            .then(( value ) => { done( new Error( "Should be rejected!" )); },
-                                  ( error ) => {
-                                    // console.log( error );
-                                    expect( error ).to.be.an( Error );
-                                    expect( error.message === errmsg ).to.be.ok();
-                                    done();
-                             })
-                            .catch(( error ) => { done( error ); })
-                     }).not.to.throwException();
+    const errmsggrunt = "callrollup.js - Function 'toArgs': missing parameter 'grunt'.";
+    const errmsgtask  = "callrollup.js - Function 'toArgs': missing parameter 'task'.";
+
+    it( "should be callable without parameter 'grunt' {grunt} but throw", () => {
+        expect(() => { callrollup.toArgs(); }).to.throwException(( error ) => {
+          expect( error ).to.be.an( Error );
+          expect( error.message ).to.be( errmsggrunt );
+        });
     });
-    it( "should be callable without parameter 'task' {task} but get rejected", ( done ) => {
-        const errmsg  = "callrollup.js - Function 'toArgs': missing parameter 'task'.";
-        expect(() => { callrollup.toArgs( env.grunt )
-                            .then(( value ) => { done( new Error( "Should be rejected!" )); },
-                                  ( error ) => {
-                                    // console.log( error );
-                                    expect( error ).to.be.an( Error );
-                                    expect( error.message === errmsg ).to.be.ok();
-                                    done();
-                             })
-                            .catch(( error ) => { done( error ); })
-                     }).not.to.throwException();
+    it( "should be callable with parameter 'grunt' {null} but throw", () => {
+        expect(() => { callrollup.toArgs( null, env.task ); }).to.throwException(( error ) => {
+          expect( error ).to.be.an( Error );
+          expect( error.message ).to.be( errmsggrunt );
+        });
     });
-    it( "should be callable with parameters 'grunt' {grunt}, 'task' {task} and resolve", ( done ) => {
-        expect(() => { callrollup.toArgs( env.grunt, env.task )
-                            .then(( value ) => {
-                                    // console.log( value );
-                                    expect( value ).to.be.an( "object" );
-                                    done();
-                             })
-                            .catch(( error ) => { done( error ); })
-                     }).not.to.throwException();
+    it( "should be callable without parameter 'task' {task} but throw", () => {
+        expect(() => { callrollup.toArgs( env.grunt ); }).to.throwException(( error ) => {
+          expect( error ).to.be.an( Error );
+          expect( error.message ).to.be( errmsgtask );
+        });
+    });
+    it( "should be callable with parameter 'task' {null} but throw", () => {
+        expect(() => { callrollup.toArgs( env.grunt, null ); }).to.throwException(( error ) => {
+          expect( error ).to.be.an( Error );
+          expect( error.message ).to.be( errmsgtask );
+        });
+    });
+    it( "should be callable with parameters 'grunt' {grunt}, 'task' {task} and return an object", () => {
+        const value = callrollup.toArgs( env.grunt, env.task );
+        expect( value ).not.to.be.a( Promise );
+        expect( value ).to.be.an( "object" );
     });
     /** *******************************************************************************************
      *
      *  Test options...
      *
      */// *****************************************************************************************
-    it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve", ( done ) => {
-        expect(() => { callrollup.toArgs( env.grunt, env.task )
-                            .then(( value ) => {
-                                    // console.log( value );
-                                    expect( value ).to.be.an( "object" );
-                                    done();
-                             })
-                            .catch(( error ) => { done( error ); })
-                     }).not.to.throwException();
+    it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {null} and return the task options", () => {
+        const value = callrollup.toArgs( env.grunt, env.task, null );
+        expect( value        ).to.be.an( "object"  );
+        expect( value.config ).to.be.a(  "string"  );
+        expect( value.dryrun ).to.be.a(  "boolean" );
     });
-    it( "should be callable with parameters 'grunt' {grunt}, 'task' {task}, 'options' {object} and resolve", ( done ) => {
-        expect(() => { callrollup.toArgs( env.grunt, env.task )
-                            .then(( value ) => {
-                                    // console.log( value );
-                                    expect( value        ).to.be.an( "object"  );
-                                    expect( value.config ).to.be.a(  "string"  );
-                                    expect( value.dryrun ).to.be.a(  "boolean" );
-                                    done();
-                             })
-                            .catch(( error ) => { done( error ); })
-                     }).not.to.throwException();
+    it( "should be callable with parameters 'grunt' {grunt}, 'task' {task} and return config and dryrun", () => {
+        const value = callrollup.toArgs( env.grunt, env.task );
+        expect( value        ).to.be.an( "object"  );
+        expect( value.config ).to.be.a(  "string"  );
+        expect( value.dryrun ).to.be.a(  "boolean" );
     });
-    it( "should deep clone passed options object using structuredClone", (done) => {
+    it( "should deep clone passed options object using structuredClone", () => {
         // Original options object
         const originalOptions = {
           config:   "rollup.config.js",
@@ -348,35 +335,26 @@ describe( "02.00.options.callrollup.spec.js - Testing module 'lib/options/callro
           override: { nested: { foo: "bar" }}
         };
 
-        callrollup.toArgs(env.grunt, env.task, originalOptions)
-          .then((cloned) => {
-            expect(cloned).to.be.an("object");
+        const cloned = callrollup.toArgs(env.grunt, env.task, originalOptions);
+        expect(cloned).to.be.an("object");
 
-            // the reference differs (deep clone)
-            expect(cloned).not.to.be(originalOptions);
+        // the reference differs (deep clone)
+        expect(cloned).not.to.be(originalOptions);
 
-            // the content is the same
-            expect(cloned.config).to.be(originalOptions.config);
-            expect(cloned.dryrun).to.be(originalOptions.dryrun);
-            expect(cloned.override).to.eql(originalOptions.override);
+        // the content is the same
+        expect(cloned.config).to.be(originalOptions.config);
+        expect(cloned.dryrun).to.be(originalOptions.dryrun);
+        expect(cloned.override).to.eql(originalOptions.override);
 
-            // changing the clone does not change the original
-            cloned.override.nested.foo = "changed";
-            expect(originalOptions.override.nested.foo).to.be("bar");
-
-            done();
-          })
-          .catch(done);
+        // changing the clone does not change the original
+        cloned.override.nested.foo = "changed";
+        expect(originalOptions.override.nested.foo).to.be("bar");
     });
-    it( "should validate a passed options object and get rejected for an invalid value (#89)", ( done ) => {
-        callrollup.toArgs( env.grunt, env.task, { config: "" })
-          .then(( value ) => { done( new Error( "Should be rejected!" )); },
-                ( error ) => {
-                  expect( error ).to.be.a( TypeError );
-                  expect( error.message ).to.be( `${ MSG_CONFIG } ''` );
-                  done();
-           })
-          .catch( done );
+    it( "should validate a passed options object and throw for an invalid value (#89)", () => {
+        expect(() => { callrollup.toArgs( env.grunt, env.task, { config: "" }); }).to.throwException(( error ) => {
+          expect( error ).to.be.a( TypeError );
+          expect( error.message ).to.be( `${ MSG_CONFIG } ''` );
+        });
     });
   });
 });

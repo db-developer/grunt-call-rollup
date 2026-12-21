@@ -7,18 +7,18 @@
     * [.TASKNAME](api.md/constants.md#module_grunt-call-rollup/constants.TASKNAME) : <code>string</code>
     * [.TASKDESCRIPTION](api.md/constants.md#module_grunt-call-rollup/constants.TASKDESCRIPTION) : <code>string</code>
 * [grunt-call-rollup/options](api.md/options/index.md#module_grunt-call-rollup/options)
-    * [.toArgs(grunt, task, [options])](api.md/options/index.md#module_grunt-call-rollup/options.toArgs) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.toArgs(grunt, task, [options])](api.md/options/index.md#module_grunt-call-rollup/options.toArgs) ⇒ <code>Object</code>
 * [grunt-call-rollup/options/callrollup](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup)
     * [.getOptions()](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getOptions) ⇒ <code>Object</code>
     * [.getConfig(value)](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getConfig) ⇒ <code>string</code>
     * [.getDryrun([value])](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getDryrun) ⇒ <code>boolean</code>
     * [.getOverride([value])](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getOverride) ⇒ <code>\*</code>
     * [.getTaskOptions(task)](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getTaskOptions) ⇒ <code>Object</code>
-    * [.toArgs(grunt, task, [options])](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.toArgs) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.toArgs(grunt, task, [options])](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.toArgs) ⇒ <code>Object</code>
 * [grunt-call-rollup/tasks](api.md/tasks/index.md#module_grunt-call-rollup/tasks)
     * [.registerMultiTask(grunt)](api.md/tasks/index.md#module_grunt-call-rollup/tasks.registerMultiTask)
 * [grunt-call-rollup/tasks/callrollup](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup)
-    * [.getPackage(grunt, [pkg])](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.getPackage) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getPackage(grunt, [pkg])](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.getPackage) ⇒ <code>Object</code>
     * [.readConfig(grunt, config, [cmdline])](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.readConfig) ⇒ <code>Promise.&lt;{options: Array.&lt;Object&gt;, warnings: Object}&gt;</code>
     * [.writeAndClose(bundle, outputs)](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.writeAndClose) ⇒ <code>Promise.&lt;void&gt;</code>
     * [.execute(grunt, task, obj)](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.execute) ⇒ <code>Promise.&lt;Object&gt;</code>

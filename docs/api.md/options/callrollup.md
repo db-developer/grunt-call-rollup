@@ -11,7 +11,7 @@
     * [.getDryrun([value])](#module_grunt-call-rollup/options/callrollup.getDryrun) ⇒ <code>boolean</code>
     * [.getOverride([value])](#module_grunt-call-rollup/options/callrollup.getOverride) ⇒ <code>\*</code>
     * [.getTaskOptions(task)](#module_grunt-call-rollup/options/callrollup.getTaskOptions) ⇒ <code>Object</code>
-    * [.toArgs(grunt, task, [options])](#module_grunt-call-rollup/options/callrollup.toArgs) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.toArgs(grunt, task, [options])](#module_grunt-call-rollup/options/callrollup.toArgs) ⇒ <code>Object</code>
 
 
 <br><a name="module_grunt-call-rollup/options/callrollup.getOptions"></a>
@@ -116,7 +116,7 @@
 
 <br><a name="module_grunt-call-rollup/options/callrollup.toArgs"></a>
 
-### grunt-call-rollup/options/callrollup.toArgs(grunt, task, [options]) ⇒ <code>Promise.&lt;Object&gt;</code>
+### grunt-call-rollup/options/callrollup.toArgs(grunt, task, [options]) ⇒ <code>Object</code>
 > Converts task-specific options for the `call_rollup` task into
 >  a plain options object used for executing Rollup.
 > 
@@ -124,7 +124,7 @@
 >  using `structuredClone()` and validated like the task options.
 >  Otherwise, task options are resolved via `getTaskOptions()`.
 
-**Returns**: <code>Promise.&lt;Object&gt;</code> - Resolved options object  
+**Returns**: <code>Object</code> - Resolved options object  
 **Throws**:
 
 - <code>Error</code> If required parameters are missing

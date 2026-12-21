@@ -11,7 +11,7 @@
 
 
 * [grunt-call-rollup/tasks/callrollup](#module_grunt-call-rollup/tasks/callrollup)
-    * [.getPackage(grunt, [pkg])](#module_grunt-call-rollup/tasks/callrollup.getPackage) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.getPackage(grunt, [pkg])](#module_grunt-call-rollup/tasks/callrollup.getPackage) ⇒ <code>Object</code>
     * [.readConfig(grunt, config, [cmdline])](#module_grunt-call-rollup/tasks/callrollup.readConfig) ⇒ <code>Promise.&lt;{options: Array.&lt;Object&gt;, warnings: Object}&gt;</code>
     * [.writeAndClose(bundle, outputs)](#module_grunt-call-rollup/tasks/callrollup.writeAndClose) ⇒ <code>Promise.&lt;void&gt;</code>
     * [.execute(grunt, task, obj)](#module_grunt-call-rollup/tasks/callrollup.execute) ⇒ <code>Promise.&lt;Object&gt;</code>
@@ -22,14 +22,14 @@
 
 <br><a name="module_grunt-call-rollup/tasks/callrollup.getPackage"></a>
 
-### grunt-call-rollup/tasks/callrollup.getPackage(grunt, [pkg]) ⇒ <code>Promise.&lt;Object&gt;</code>
+### grunt-call-rollup/tasks/callrollup.getPackage(grunt, [pkg]) ⇒ <code>Object</code>
 > Loads a Node.js package, defaulting to `rollup`.
 > 
 >  This function attempts to `require()` the given package name and
->  resolves the module. If the package cannot be found, the promise
->  is rejected and an optional Grunt error is logged.
+>  returns the module. If the package cannot be found, an optional Grunt
+>  error is logged and the error of `require()` is thrown (#103).
 
-**Returns**: <code>Promise.&lt;Object&gt;</code> - Resolves with the required module.  
+**Returns**: <code>Object</code> - The required module.  
 **Throws**:
 
 - <code>Error</code> If the package cannot be loaded.

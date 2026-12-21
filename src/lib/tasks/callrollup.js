@@ -51,17 +51,16 @@ const _STRINGS = _init_STRINGS();
  *  Loads a Node.js package, defaulting to `rollup`.
  *
  *  This function attempts to `require()` the given package name and
- *  resolves the module. If the package cannot be found, the promise
- *  is rejected and an optional Grunt error is logged.
+ *  returns the module. If the package cannot be found, an optional Grunt
+ *  error is logged and the error of `require()` is thrown (#103).
  *
- *  @async
  *  @function module:grunt-call-rollup/tasks/callrollup.getPackage
  *  @param {grunt} grunt - The Grunt runtime instance, used for logging errors.
  *  @param {string} [pkg="rollup"] - The name of the package to require.
- *  @returns {Promise<Object>} Resolves with the required module.
+ *  @returns {Object} The required module.
  *  @throws {Error} If the package cannot be loaded.
  */
-module.exports.getPackage = async function getPackage(grunt, pkg = _STRINGS.PACKAGE) {
+module.exports.getPackage = function getPackage(grunt, pkg = _STRINGS.PACKAGE) {
   try { return require(pkg); } 
   catch (error) {
     if (grunt) {
@@ -93,7 +92,7 @@ module.exports.getPackage = async function getPackage(grunt, pkg = _STRINGS.PACK
  *  @throws {Error} If Rollup cannot load the configuration.
  */
 module.exports.readConfig = async function readConfig(grunt, config, cmdline) {
-  const { loadConfigFile } = await module.exports.getPackage(grunt, "rollup/loadConfigFile");
+  const { loadConfigFile } = module.exports.getPackage(grunt, "rollup/loadConfigFile");
 
   const { options, warnings } = await loadConfigFile(config, cmdline);
   warnings.flush();
@@ -202,7 +201,7 @@ module.exports.execute = async function execute(grunt, task, obj) {
   }
 
   // Load Rollup package
-  const rollup = await module.exports.getPackage(grunt, _STRINGS.PACKAGE);
+  const rollup = module.exports.getPackage(grunt, _STRINGS.PACKAGE);
 
   // Execute each bundle, write its outputs and close it (#95)
   for (const optionsObj of options) {
@@ -231,7 +230,7 @@ module.exports.execute = async function execute(grunt, task, obj) {
  *  @throws {Error} If option resolution or Rollup execution fails.
  */
 module.exports.runTask = async function runTask(grunt, task) {
-  const obj = await options.toArgs(grunt, task);
+  const obj = options.toArgs(grunt, task);
   return module.exports.execute(grunt, task, obj);
 }
 
