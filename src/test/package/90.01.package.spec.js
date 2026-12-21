@@ -1,0 +1,132 @@
+/**
+ *  src/test/package/90.01.package.spec.js: grunt-call-rollup
+ *
+ *  Test of the packed plugin: 'grunt test_package' packs build/ into dist/
+ *  and installs the tgz twice into an empty project below
+ *  src/test/tmp/package/: with the current ("current") and with the lowest
+ *  supported ("lowest") versions of the peer dependencies grunt and rollup.
+ *  This test runs the plugin there through Grunt. It does not run with
+ *  'grunt test'.
+ *
+ *//*
+ *  Issues:
+ *  - #74 ci: build and publish the package in separate jobs
+ *  - #75 ci: test the packed plugin and the lowest supported Grunt version
+ *
+ *  © 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+"use strict";
+
+const fs                         = require( "node:fs"            );
+const path                       = require( "node:path"          );
+const { spawnSync }              = require( "node:child_process" );
+const expect                     = require( "expect.js"          );
+const { name, peerDependencies } = require( "../../../package.json" );
+
+/**
+ *  The directory of the empty projects, one per stage.
+ *
+ *  @type {string}
+ */
+const PACKAGEDIR  = path.resolve( __dirname, "../tmp/package" );
+
+/**
+ *  The files of the empty project: Gruntfile, Rollup configurations, input.
+ *
+ *  @type {string}
+ */
+const TEMPLATEDIR = path.resolve( __dirname, "../templates/package" );
+
+/**
+ *  Reads the version of a package below a node_modules directory. The
+ *  package.json is read as a file: not every package exports it (rollup
+ *  4.0.0 does not).
+ *
+ *  @param  {string} modules the node_modules directory
+ *  @param  {string} peer    the name of the package
+ *  @returns {string} the version of the package
+ */
+function versionOf( modules, peer ) {
+  return JSON.parse( fs.readFileSync( path.join( modules, peer, "package.json" ), "utf8" )).version;
+}
+
+/**
+ *  The expected version of a peer dependency per stage, as the task
+ *  configuration call_npm installs it.
+ *
+ *  @type {Object<string, function(string): string>}
+ */
+const STAGES = {
+  current: ( peer ) => versionOf( path.resolve( __dirname, "../../../node_modules" ), peer ),
+  lowest:  ( peer ) => peerDependencies[ peer ].replace( /^>=/, "" )
+};
+
+/**
+ *  Runs a target of the task call_rollup in an empty project.
+ *
+ *  @param  {string} cwd    the directory of the empty project
+ *  @param  {string} target the target of call_rollup
+ *  @returns {{status: number, output: string}} exit code and the output
+ */
+function runGrunt( cwd, target ) {
+  const result = spawnSync( process.execPath, [ "run.js", `call_rollup:${ target }` ],
+                            { cwd, encoding: "utf8" });
+  return { status: result.status, output: `${ result.stdout }${ result.stderr }` };
+}
+
+for ( const [ stage, expected ] of Object.entries( STAGES )) {
+  describe( `90.01.package.spec.js - Testing the packed plugin with the ${ stage } versions`, function() {
+    this.timeout( 60000 );
+
+    const cwd    = path.join( PACKAGEDIR, stage );
+    const plugin = path.join( cwd, "node_modules", name );
+
+    before(() => { fs.cpSync( TEMPLATEDIR, cwd, { recursive: true }); });
+
+    it( "Plugin should be installed with 'tasks/tasks.js' and 'lib/index.js'", () => {
+      expect( fs.existsSync( path.join( plugin, "tasks", "tasks.js" ))).to.be( true );
+      expect( fs.existsSync( path.join( plugin, "lib",   "index.js" ))).to.be( true );
+    });
+
+    for ( const peer of Object.keys( peerDependencies )) {
+      it( `'${ peer }' should resolve inside the empty project, in version ${ expected( peer ) }`, () => {
+        const file = require.resolve( peer, { paths: [ plugin ]});
+        expect( file.startsWith( path.join( cwd, "node_modules", peer ) + path.sep )).to.be( true );
+        expect( versionOf( path.join( cwd, "node_modules" ), peer )).to.be( expected( peer ));
+      });
+    }
+
+    it( "Target 'valid' should bundle the input into 'output/index.js'", () => {
+      const result = runGrunt( cwd, "valid" );
+      expect( result.status ).to.be( 0 );
+      const bundle = fs.readFileSync( path.join( cwd, "output", "index.js" ), "utf8" );
+      expect( bundle ).to.contain( "bundled by the packed grunt-call-rollup" );
+    });
+
+    it( "Target 'dryrun' should succeed without writing its output directory", () => {
+      const result = runGrunt( cwd, "dryrun" );
+      expect( result.status ).to.be( 0 );
+      expect( fs.existsSync( path.join( cwd, "dryrun" ))).to.be( false );
+    });
+
+    // the targets that must fail check the message as well: a task can also
+    // fail for a reason that nobody expected
+    it( "Target 'invalid' (no option 'config') should fail with the reason", () => {
+      const result = runGrunt( cwd, "invalid" );
+      expect( result.status ).not.to.be( 0 );
+      expect( result.output ).to.contain( "Parameter 'config' does not specify a rollup config file" );
+    });
+
+    it( "Target 'missing' should fail with the message of Grunt", () => {
+      const result = runGrunt( cwd, "missing" );
+      expect( result.status ).not.to.be( 0 );
+      expect( result.output ).to.contain( "Required config property \"call_rollup.missing\" missing" );
+    });
+  });
+}

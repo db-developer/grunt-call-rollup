@@ -24,12 +24,13 @@ Grunt is a devDependency of this project. Run its tasks with
 
 | Task | Steps | Result |
 | --- | --- | --- |
-| `test` | `check_outdated`, `eslint`, `clean:test`, `mkdir`, `copy:test`, `nyc_mocha` | Fails on an outdated dependency, a lint error, a failing test or a coverage below 100 %; coverage report in `dist/coverage/` |
-| `coverage` | `eslint`, `clean`, `mkdir`, `copy:test`, `nyc_mocha` | Lint and tests with coverage, without `check_outdated`; `clean` also removes `build/` and `dist/*.tgz` |
+| `test` | `check_outdated`, `eslint`, `clean:test`, `mkdir`, `copy:test`, `nyc_mocha:test_and_coverage` | Fails on an outdated dependency, a lint error, a failing test or a coverage below 100 %; coverage report in `dist/coverage/` |
+| `coverage` | `eslint`, `clean`, `mkdir`, `copy:test`, `nyc_mocha:test_and_coverage` | Lint and tests with coverage, without `check_outdated`; `clean` also removes `build/` and `dist/*.tgz` |
 | `docs` | `eslint`, `jsdoc2md` | API documentation of `src/lib/` in `docs/api.md/`, with the index `docs/api.index.md` |
 | `build` | `eslint`, `clean:build`, `mkdir`, `copy:build`, `jsonfile`, `rollup_build` | Package root `build/`: bundled entry module, `tasks/`, `AI.md`, `CHANGELOG.md`, `LICENSE`, `README.md` and a `package.json` without `scripts` and `devDependencies` |
 | `dist` | `clean:dist`, `call_npm:pack` | `dist/grunt-call-rollup-<version>.tgz`; run `build` first |
-| `all` | `test`, `docs`, `build`, `dist` | Everything above; also the default task (`npx grunt`) |
+| `test_package` | `dist`, `clean:package`, `call_npm:current`, `call_npm:lowest`, `nyc_mocha:package` | Packs `build/` and tests the packed plugin in an empty project, with the current and with the lowest supported versions of `grunt` and `rollup` (see [Testing](#testing)); run `build` first |
+| `all` | `test`, `docs`, `build`, `test_package` | Everything above; also the default task (`npx grunt`) |
 
 ## Testing
 
@@ -42,7 +43,21 @@ file names. Some of them run Rollup for real with the configurations in
 "missing dependency 'hurz'" is expected output of a test. Run them with
 `npx grunt test`.
 
-The tests load `src/`, not the packed package.
+The tests load `src/`, not the packed package. `npx grunt test_package`
+(after `npx grunt build`) tests the package that npm gets: it packs
+`build/` into `dist/` and installs the `.tgz` twice into an empty project
+below `src/test/tmp/package/`:
+
+- `current`: with the versions of `grunt` and `rollup` that this project
+  installs (`package-lock.json`);
+- `lowest`: with the lowest versions that `peerDependencies` allows.
+
+The tests in `src/test/package/` then run the plugin there through Grunt:
+a target that bundles a file, a dry run that writes nothing, a target
+without the option `config` and a target that does not exist. The targets
+that must fail also check the message. The CI and the release workflow run
+`test_package` after the build; a release publishes exactly the tested
+`.tgz`.
 
 ## Code coverage
 
