@@ -51,6 +51,10 @@ This file records every change that affects users of the package, including chan
   Keep a Changelog (#47)
 - `AI.md` follows the current template: it lists GitHub Copilot and Ollama
   among the AI tools and plugins used (#49)
+- `package.json` names the maintainer as `author`, as a string without
+  `url`; `homepage` is `https://www.slashlib.org/grunt-call-rollup`.
+  `LICENSE` names only the maintainer: the package is not a fork and
+  contains no code of another project (#73)
 
 ### Removed
 
