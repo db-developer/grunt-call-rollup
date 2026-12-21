@@ -22,8 +22,8 @@ Integrate Rollup builds directly into Grunt processes using the Rollup JavaScrip
 - Developers
   - [Testing grunt-call-rollup](docs/grunt.md#testing)
   - [Code coverage of tests for grunt-call-rollup](docs/grunt.md#code-coverage)
-  - [Build grunt-call-rollup from scratch](docs/grunt.md#building)
-  - [NPM integration of grunt-call-rollup](docs/grunt.md#npm_integration)
+  - [Build grunt-call-rollup from scratch](docs/grunt.md#the-build-bundles-the-entry-module-with-rollup)
+  - [NPM integration of grunt-call-rollup](docs/grunt.md#tasks)
   - [Frameworks used for testing, building, etc.](docs/frameworks.md)
   - [Obsidian vault and its plugins](docs/obsidian.md)
   - [API of package grunt-call-rollup](docs/api.index.md)

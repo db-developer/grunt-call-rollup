@@ -30,6 +30,10 @@ All notable changes to this project will be documented in this file.
   Node.js 24, Grunt versions before 1.3.0 report
   `nodeUtil.isError is not a function` instead of the reason, e.g. for a
   target that does not exist (#70)
+- `docs/grunt.md` follows the latest template version: a task table, why
+  tests fail on outdated dependencies and how to resolve it, why the build
+  bundles the entry module with Rollup, the tested platforms, the rule for
+  system-neutral paths and the supported Node.js versions (#48, #41)
 
 ## [2.0.0] - 2026-12-10
 
