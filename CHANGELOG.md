@@ -55,6 +55,10 @@ This file records every change that affects users of the package, including chan
   `url`; `homepage` is `https://www.slashlib.org/grunt-call-rollup`.
   `LICENSE` names only the maintainer: the package is not a fork and
   contains no code of another project (#73)
+- The headers of `src/lib/options/index.js` and `src/lib/tasks/index.js`
+  and their API pages no longer describe the modules as intended for
+  external use; the modules in `src/lib/` are not part of the public
+  interface (#76)
 
 ### Removed
 
