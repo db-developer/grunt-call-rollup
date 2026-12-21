@@ -34,11 +34,11 @@ configuration and writes every output.
   `config` path in it is a placeholder. Do not change it.
 - Rollup bundles `src/lib/index.js` into `build/lib/index.js` (CommonJS,
   minified, inline source map; `fs` and `path` stay external).
-  `src/tasks/*.js` is copied into `build/tasks/`, together with the root
-  documentation files, `LICENSE`, `docs/` and a `build/package.json` without
-  `devDependencies` and `scripts`; it keeps `peerDependencies`.
-- Instead of the base rule: the package still contains `AGENTS.md` and
-  `docs/` (see `files` in `package.json`).
+  `src/tasks/*.js` is copied into `build/tasks/`; `AI.md`, `CHANGELOG.md`,
+  `LICENSE` and `README.md` are copied into `build/`, which also gets a
+  `build/package.json` without `devDependencies` and `scripts`; it keeps
+  `peerDependencies`. The copy step copies only what `files` in
+  `package.json` lists (a test checks it).
 - There are no runtime dependencies: the consuming project provides
   `rollup` (and the Rollup plugins its configuration uses). `grunt`
   (`>=1.3.0`) and `rollup` (`>=4.0.0`) are peer dependencies, open upwards,

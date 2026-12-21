@@ -34,6 +34,11 @@ All notable changes to this project will be documented in this file.
   tests fail on outdated dependencies and how to resolve it, why the build
   bundles the entry module with Rollup, the tested platforms, the rule for
   system-neutral paths and the supported Node.js versions (#48, #41)
+- The package no longer contains `AGENTS.md`, `CODE_OF_CONDUCT.md` and
+  `docs/`: they address contributors and coding agents that work on the
+  repository, and the API pages document internal modules that the package
+  ships only as a bundle. The links from `README.md` lead to the
+  repository (#85)
 
 ## [2.0.0] - 2026-12-10
 
