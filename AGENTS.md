@@ -37,7 +37,7 @@ configuration, writes every output and closes the bundle, so that the
   and runs it with this configuration to get a real Grunt task object. The
   `config` path in it is a placeholder. Do not change it.
 - Rollup bundles `src/lib/index.js` into `build/lib/index.js` (CommonJS,
-  minified, inline source map; `fs`, `path` and `node:util` stay external:
+  not minified, no source map; `fs`, `path` and `node:util` stay external:
   a new Node.js built-in in `src/lib/` needs an entry under `external` in
   `.config/grunt/rollup.js`).
   `src/tasks/*.js` is copied into `build/tasks/`; `AI.md`, `CHANGELOG.md`,

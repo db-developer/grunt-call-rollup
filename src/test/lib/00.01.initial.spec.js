@@ -100,4 +100,25 @@ describe( "00.01.initial.spec.js", () => {
         assert.deepStrictEqual( copied, [ ], `Copied into build/: ${ copied.join( ", " )}` );
     });
   });
+  describe( "Testing the Rollup configuration of the build (#99).", () => {
+    const grunt    = require( "grunt" );
+    const pkg      = require( "../../../package.json" );
+    const rollup   = require( "../../../.config/grunt/rollup.js" );
+    const options  = rollup( grunt, { BUILDDIR: "build", LIBDIR: "src/lib", STRINGS: { LIB: "lib" }}).options;
+
+    it( "rollup bundles the CommonJS sources with the commonjs plugin only", () => {
+        const names = options.plugins( ).map(( plugin ) => plugin.name );
+        assert.deepStrictEqual( names, [ "commonjs" ]);
+    });
+    it( "rollup writes no source map", () => {
+        assert.strictEqual( options.sourcemap, undefined );
+    });
+    it( "rollup still writes CommonJS and keeps the Node.js modules external", () => {
+        assert.strictEqual( options.format, "cjs" );
+        assert.deepStrictEqual( options.external, [ "fs", "path", "node:util" ]);
+    });
+    it( "@rollup/plugin-terser is no devDependency", () => {
+        assert.strictEqual( pkg.devDependencies[ "@rollup/plugin-terser" ], undefined );
+    });
+  });
 });
