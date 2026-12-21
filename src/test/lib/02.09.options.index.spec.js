@@ -1,6 +1,19 @@
 /**
- *  © 2024, slashlib.org.
+ *  src/test/lib/02.09.options.index.spec.js: grunt-call-rollup
+ *
+ *  Tests for lib/options/index.js
+ *
+ *//*
+ *  © 2024 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+"use strict";
+
 const expect = require( "expect.js" );
 
 describe( "02.09.options.index.spec.js - Testing module 'lib/options/index.js'", () => {

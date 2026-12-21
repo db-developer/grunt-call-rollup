@@ -15,7 +15,7 @@
  *  - #89 feat!: validate the task options as the strict grunt plugin conventions define
  *  - #95 fix: the task never calls bundle.close(), so closeBundle hooks do not run
  *
- *  © 2026, db-developer.
+ *  © 2024 - 2026, db-developer.
  *  Licensed under the MIT license.
  *
  *  Contributors: db-developer

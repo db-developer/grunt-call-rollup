@@ -2,9 +2,9 @@
 <br><a name="module_grunt-call-rollup/options"></a>
 
 ## grunt-call-rollup/options
-> lib/options/index.js: grunt-call-rollup
+> src/lib/options/index.js: grunt-call-rollup
 > 
-> Interface of the options modules.
+>  Interface of the options modules.
 
 
 <br><a name="module_grunt-call-rollup/options.toArgs"></a>

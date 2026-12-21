@@ -1,6 +1,19 @@
 /**
- *  © 2024, slashlib.org.
+ *  src/test/lib/10.00.plugin.spec.js: grunt-call-rollup
+ *
+ *  Tests for the Grunt plugin interface tasks/tasks.js
+ *
+ *//*
+ *  © 2024 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
+"use strict";
+
 const expect    = require( "expect.js"   );
 const constants = require( "./00.00.constants" );
 const plugin    = require( "../../tasks/tasks" );
