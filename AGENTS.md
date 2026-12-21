@@ -93,4 +93,3 @@ base rules are missing.
 - Never commit to `main` or `master`.
 - The plugin has no runtime dependencies (`rollup` comes from the consuming
   project); report vulnerabilities only if one is added.
-- Do not modify `.gitlab/` unless I explicitly ask.
