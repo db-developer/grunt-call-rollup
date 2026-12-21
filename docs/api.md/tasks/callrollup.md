@@ -13,6 +13,7 @@
 * [grunt-call-rollup/tasks/callrollup](#module_grunt-call-rollup/tasks/callrollup)
     * [.getPackage(grunt, [pkg])](#module_grunt-call-rollup/tasks/callrollup.getPackage) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.readConfig(grunt, config, [cmdline])](#module_grunt-call-rollup/tasks/callrollup.readConfig) ⇒ <code>Promise.&lt;{options: Array.&lt;Object&gt;, warnings: Object}&gt;</code>
+    * [.writeAndClose(bundle, outputs)](#module_grunt-call-rollup/tasks/callrollup.writeAndClose) ⇒ <code>Promise.&lt;void&gt;</code>
     * [.execute(grunt, task, obj)](#module_grunt-call-rollup/tasks/callrollup.execute) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.runTask(grunt, task)](#module_grunt-call-rollup/tasks/callrollup.runTask) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.createTaskFunction(grunt, [run])](#module_grunt-call-rollup/tasks/callrollup.createTaskFunction) ⇒ <code>function</code>
@@ -68,6 +69,35 @@
 | [cmdline] | <code>Object</code> | Optional command-line overrides for configuration. |
 
 
+<br><a name="module_grunt-call-rollup/tasks/callrollup.writeAndClose"></a>
+
+### grunt-call-rollup/tasks/callrollup.writeAndClose(bundle, outputs) ⇒ <code>Promise.&lt;void&gt;</code>
+> Writes all outputs of a bundle, then closes the bundle, so that Rollup
+>  runs the `closeBundle` hook of every plugin (#95).
+> 
+>  The bundle is closed only after every write has settled, also if one
+>  of them fails. Errors:
+>    - writing fails: the first error of a write;
+>    - closing fails: an error that says so, with the error of Rollup as
+>      `cause`;
+>    - both fail: an error that says so and gives the message of the
+>      closing error, with the first error of a write as `cause`. Rollup 4
+>      reports such an error of `closeBundle`; later versions drop it after
+>      a failed write and pass the write error to `closeBundle` instead.
+
+**Returns**: <code>Promise.&lt;void&gt;</code> - Resolves after the bundle is closed  
+**Throws**:
+
+- <code>Error</code> If writing or closing fails
+- <code>TypeError</code> If `bundle` or `outputs` is missing
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| bundle | <code>Object</code> | The bundle returned by `rollup.rollup()` |
+| outputs | <code>Array.&lt;Object&gt;</code> | The output options of the configuration |
+
+
 <br><a name="module_grunt-call-rollup/tasks/callrollup.execute"></a>
 
 ### grunt-call-rollup/tasks/callrollup.execute(grunt, task, obj) ⇒ <code>Promise.&lt;Object&gt;</code>
@@ -79,7 +109,10 @@
 >   2. Loads the Rollup configuration via `readConfig`.
 >   3. If `dryrun` is true, only logs the loaded configuration.
 >   4. Otherwise, logs it with `--verbose`, loads the Rollup package and
->      executes each bundle.
+>      executes each bundle: builds it, writes all of its outputs and
+>      closes it, so that the `closeBundle` hooks of the plugins run (#95).
+>      The bundles are executed one after the other; the first error
+>      ends the task.
 > 
 > The log message is built only when it is logged. If it cannot be built,
 > it says so, and the task goes on (#89).
@@ -88,6 +121,8 @@
 **Throws**:
 
 - <code>Error</code> If `obj` is missing, or if configuration loading or Rollup fails.
+         If closing a bundle fails, the error says so and has the error
+         of Rollup, or the first error of a write, as `cause`.
 
 
 | Param | Type | Default | Description |

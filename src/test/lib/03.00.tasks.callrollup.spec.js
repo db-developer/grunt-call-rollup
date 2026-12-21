@@ -34,6 +34,11 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
         expect( tasks.runTask    ).not.to.be( null       );
         expect( tasks.runTask    ).to.be.a(   "function" );
     });
+    it( "Function 'writeAndClose' should exist", () => {
+        expect( tasks.writeAndClose ).not.to.be( undefined  );
+        expect( tasks.writeAndClose ).not.to.be( null       );
+        expect( tasks.writeAndClose ).to.be.a(   "function" );
+    });
     it( "Function 'registerMultiTask' should exist", () => {
         expect( tasks.registerMultiTask ).not.to.be( undefined  );
         expect( tasks.registerMultiTask ).not.to.be( null       );
@@ -238,6 +243,138 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
         expect( await tasks.execute( grunt, undefined, obj )).to.be( obj );
         expect( grunt.logged.ok ).to.have.length( 1 );
         expect( grunt.logged.ok[ 0 ].startsWith( NOTBUILT )).to.be( true );
+    });
+  });
+
+  describe( "Testing that function 'execute' of module 'callrollup' closes every bundle (#95)", () => {
+    const config = `${ cfgdir }/rollup.test.3.config.js`;
+
+    // resets the state of the recording plugin in rollup.test.3.config.js
+    function record( fail = { }) {
+      globalThis.callrollup95 = { calls: [ ], fail };
+      return globalThis.callrollup95.calls;
+    }
+
+    // runs 'execute' and returns the error it rejects with
+    async function rejection( obj ) {
+      try   { await tasks.execute( env.grunt, undefined, obj ); }
+      catch ( error ) { return error; }
+      throw new Error( "Should be rejected!" );
+    }
+
+    after(() => { delete globalThis.callrollup95; });
+
+    it( "should close each bundle once, after all of its outputs are written", async () => {
+        const calls = record();
+        await tasks.execute( env.grunt, undefined, { config });
+        expect( calls ).to.have.length( 5 );
+        expect( calls.filter(( call ) => ( call === "close:a" ))).to.have.length( 1 );
+        expect( calls.filter(( call ) => ( call === "close:b" ))).to.have.length( 1 );
+        expect( calls.indexOf( "close:a" )).to.be.greaterThan( calls.indexOf( "write:a:cjs" ));
+        expect( calls.indexOf( "close:a" )).to.be.greaterThan( calls.indexOf( "write:a:es"  ));
+        expect( calls.indexOf( "close:b" )).to.be.greaterThan( calls.indexOf( "write:b:cjs" ));
+        expect( calls.indexOf( "write:b:cjs" )).to.be.greaterThan( calls.indexOf( "close:a" ));
+    });
+    it( "should close the bundle after the other outputs are written and reject with the error if writing fails", async () => {
+        const calls = record({ write: "cjs" });
+        const error = await rejection({ config });
+        expect( error ).to.be.an( Error );
+        expect( error.message ).to.contain( "write failed: a:cjs" );
+        expect( calls ).to.eql([ "write:a:es", "close:a" ]);
+    });
+    it( "should reject with Rollup's error and not close a bundle if building fails", async () => {
+        const calls = record({ build: "a" });
+        const error = await rejection({ config });
+        expect( error ).to.be.an( Error );
+        expect( error.message ).to.contain( "build failed: a" );
+        // Rollup calls closeBundle itself after a failed build
+        expect( calls ).to.eql([ "close:a" ]);
+    });
+    it( "should reject with an error that names closing and has Rollup's error as cause if closing fails", async () => {
+        const calls = record({ close: "a" });
+        const error = await rejection({ config });
+        expect( error ).to.be.an( Error );
+        expect( error.message ).to.be( "Rollup could not close the bundle" );
+        expect( error.cause   ).to.be.an( Error );
+        expect( error.cause.message ).to.contain( "close failed: a" );
+        expect( calls ).to.eql([ "write:a:cjs", "write:a:es", "close:a" ]);
+    });
+    // Rollup 5 drops the error of closeBundle after a failed write; Rollup 4
+    // reports it (see the tests of 'writeAndClose')
+    it( "should reject with the write error if writing and closing fail", async () => {
+        const calls = record({ write: "cjs", close: "a" });
+        const error = await rejection({ config });
+        expect( error ).to.be.an( Error );
+        expect( error.message ).to.contain( "write failed: a:cjs" );
+        expect( calls ).to.eql([ "write:a:es", "close:a" ]);
+    });
+    it( "should neither build nor close a bundle with 'dryrun'", async () => {
+        const calls = record();
+        const obj   = { config, dryrun: true };
+        expect( await tasks.execute( env.grunt, undefined, obj )).to.be( obj );
+        expect( calls ).to.eql([ ]);
+    });
+  });
+
+  describe( "Testing function 'writeAndClose' of module 'callrollup' (#95)", () => {
+    const writeError = new Error( "write failed" );
+    const closeError = new Error( "close failed" );
+
+    // bundle stub: 'write' fails for the formats in 'failing', 'close' fails if
+    // 'closeFails'; records the calls in their order
+    function bundlestub( failing = [ ], closeFails = false ) {
+      const calls = [ ];
+      return {
+        calls,
+        write: async ( output ) => {
+          calls.push( `write:${ output.format }` );
+          if ( failing.includes( output.format )) { throw writeError; }
+        },
+        close: async () => {
+          calls.push( "close" );
+          if ( closeFails ) { throw closeError; }
+        }
+      };
+    }
+
+    // runs 'writeAndClose' and returns the error it rejects with
+    async function rejection( bundle, outputs ) {
+      try   { await tasks.writeAndClose( bundle, outputs ); }
+      catch ( error ) { return error; }
+      throw new Error( "Should be rejected!" );
+    }
+
+    const outputs = [{ format: "cjs" }, { format: "es" }];
+
+    [ undefined, null ].forEach(( value ) => {
+      it( `should reject with a TypeError if 'bundle' is ${ value }`, async () => {
+          expect( await rejection( value, outputs )).to.be.a( TypeError );
+      });
+      it( `should reject with a TypeError if 'outputs' is ${ value }`, async () => {
+          expect( await rejection( bundlestub(), value )).to.be.a( TypeError );
+      });
+    });
+    it( "should write every output, then close the bundle", async () => {
+        const bundle = bundlestub();
+        await tasks.writeAndClose( bundle, outputs );
+        expect( bundle.calls ).to.eql([ "write:cjs", "write:es", "close" ]);
+    });
+    it( "should close the bundle and reject with the write error if writing fails", async () => {
+        const bundle = bundlestub([ "cjs" ]);
+        expect( await rejection( bundle, outputs )).to.be( writeError );
+        expect( bundle.calls ).to.eql([ "write:cjs", "write:es", "close" ]);
+    });
+    it( "should reject with an error that names closing and has the error of 'close' as cause if closing fails", async () => {
+        const error = await rejection( bundlestub([ ], true ), outputs );
+        expect( error ).to.be.an( Error );
+        expect( error.message ).to.be( "Rollup could not close the bundle" );
+        expect( error.cause   ).to.be( closeError );
+    });
+    it( "should reject with an error that names both and has the write error as cause if writing and closing fail", async () => {
+        const error = await rejection( bundlestub([ "cjs", "es" ], true ), outputs );
+        expect( error ).to.be.an( Error );
+        expect( error.message ).to.be( "Rollup could not close the bundle after writing it failed: close failed" );
+        expect( error.cause   ).to.be( writeError );
     });
   });
 

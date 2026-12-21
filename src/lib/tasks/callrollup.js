@@ -28,8 +28,11 @@ function _init_STRINGS() {
   const config            = "config";
   const missingproperty   = "Missing property";
   const rollup            = "rollup";
+  const notclosed         = "Rollup could not close the bundle";
 
   return {
+    ERROR_MSG_CLOSE:              `${ notclosed }`,
+    ERROR_MSG_CLOSE_AFTER_WRITE:  `${ notclosed } after writing it failed`,
     ERROR_MSG_MISSING_OBJ:        `${ execute }: ${ missingproperty } 'obj'.`,
     LOGINTRO:                     `Will ${ execute }: ${ rollup } with ${ config }`,
     NOTSHOWN:                     "the configuration cannot be shown",
@@ -116,6 +119,42 @@ function _logmessage( options, warnings ) {
 }
 
 /**
+ *  Writes all outputs of a bundle, then closes the bundle, so that Rollup
+ *  runs the `closeBundle` hook of every plugin (#95).
+ *
+ *  The bundle is closed only after every write has settled, also if one
+ *  of them fails. Errors:
+ *    - writing fails: the first error of a write;
+ *    - closing fails: an error that says so, with the error of Rollup as
+ *      `cause`;
+ *    - both fail: an error that says so and gives the message of the
+ *      closing error, with the first error of a write as `cause`. Rollup 4
+ *      reports such an error of `closeBundle`; later versions drop it after
+ *      a failed write and pass the write error to `closeBundle` instead.
+ *
+ *  @async
+ *  @function module:grunt-call-rollup/tasks/callrollup.writeAndClose
+ *  @param   {Object}   bundle   The bundle returned by `rollup.rollup()`
+ *  @param   {Object[]} outputs  The output options of the configuration
+ *  @returns {Promise<void>}     Resolves after the bundle is closed
+ *  @throws  {Error}             If writing or closing fails
+ *  @throws  {TypeError}         If `bundle` or `outputs` is missing
+ */
+module.exports.writeAndClose = async function writeAndClose( bundle, outputs ) {
+  const results   = await Promise.allSettled( outputs.map( bundle.write ));
+  const failed    = results.find(( result ) => ( result.status === "rejected" ));
+  const [ close ] = await Promise.allSettled([ bundle.close() ]);
+
+  if ( close.status === "rejected" ) {
+    if ( failed ) {
+      throw new Error( `${ _STRINGS.ERROR_MSG_CLOSE_AFTER_WRITE }: ${ close.reason.message }`, { cause: failed.reason });
+    }
+    throw new Error( _STRINGS.ERROR_MSG_CLOSE, { cause: close.reason });
+  }
+  if ( failed ) { throw failed.reason; }
+}
+
+/**
  * Executes the Rollup bundler using the provided task options.
  *
  * This function performs the following steps:
@@ -124,7 +163,10 @@ function _logmessage( options, warnings ) {
  *   2. Loads the Rollup configuration via `readConfig`.
  *   3. If `dryrun` is true, only logs the loaded configuration.
  *   4. Otherwise, logs it with `--verbose`, loads the Rollup package and
- *      executes each bundle.
+ *      executes each bundle: builds it, writes all of its outputs and
+ *      closes it, so that the `closeBundle` hooks of the plugins run (#95).
+ *      The bundles are executed one after the other; the first error
+ *      ends the task.
  *
  * The log message is built only when it is logged. If it cannot be built,
  * it says so, and the task goes on (#89).
@@ -139,6 +181,8 @@ function _logmessage( options, warnings ) {
  *  @param {boolean} [obj.dryrun=false] - If true, only prints the planned execution without running Rollup.
  *  @returns {Promise<Object>} Resolves with either the original `obj` (for dryrun) or the Rollup instance.
  *  @throws {Error} If `obj` is missing, or if configuration loading or Rollup fails.
+ *          If closing a bundle fails, the error says so and has the error
+ *          of Rollup, or the first error of a write, as `cause`.
  */
 module.exports.execute = async function execute(grunt, task, obj) {
   if (!obj) {
@@ -160,10 +204,10 @@ module.exports.execute = async function execute(grunt, task, obj) {
   // Load Rollup package
   const rollup = await module.exports.getPackage(grunt, _STRINGS.PACKAGE);
 
-  // Execute each bundle
+  // Execute each bundle, write its outputs and close it (#95)
   for (const optionsObj of options) {
     const bundle = await rollup.rollup(optionsObj);
-    await Promise.all(optionsObj.output.map(bundle.write));
+    await module.exports.writeAndClose(bundle, optionsObj.output);
   }
 
   return rollup;
