@@ -3,7 +3,6 @@
  *  Licensed under the MIT license.
  */
 const path      = require( "path" );
-const terser    = require( "@rollup/plugin-terser" );
 const commonjs  = require( "@rollup/plugin-commonjs" );
 
 module.exports  = function ( grunt, options ) {
@@ -16,8 +15,7 @@ module.exports  = function ( grunt, options ) {
       external:   [ "fs", "path", /* node packages */
                     "node:util"   /* node built-ins */ ],
       format:     "cjs",
-      plugins:    function() { return [ commonjs({ ignoreDynamicRequires: true }), terser()]; },
-      sourcemap:  "inline"
+      plugins:    function() { return [ commonjs({ ignoreDynamicRequires: true })]; }
     },
     build:  { src, dest }
   }

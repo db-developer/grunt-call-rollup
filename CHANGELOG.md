@@ -86,6 +86,9 @@ This file records every change that affects users of the package, including chan
   and their API pages no longer describe the modules as intended for
   external use; the modules in `src/lib/` are not part of the public
   interface (#76)
+- `lib/index.js` is no longer minified and no longer contains an inline
+  source map: the code in `node_modules` is readable, with its doc comments,
+  and the file is smaller (#99)
 
 ### Removed
 
