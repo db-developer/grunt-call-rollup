@@ -16,6 +16,7 @@
  *  - #95 fix: the task never calls bundle.close(), so closeBundle hooks do not run
  *  - #117 docs: the README does not say how DRYRUN affects environments that set it, and the versioning rule does not cover environment variables
  *  - #126 docs: a test file header quotes a former issue title
+ *  - #142 docs: README examples of config and override do not work, and no test runs them
  *
  *  © 2024 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -74,18 +75,22 @@ const STAGES = {
 /**
  *  Runs a target of the task call_rollup in an empty project.
  *
- *  The environment variable DRYRUN of the test run is not passed on; the
- *  caller sets it with 'dryrun' (#89).
+ *  The environment variables DRYRUN and ROLLUP_DRYRUN of the test run are
+ *  not passed on; the caller sets them with 'dryrun' (#89) and 'extra'
+ *  (#142).
  *
  *  @param  {string} cwd      the directory of the empty project
  *  @param  {string} target   the target of call_rollup
  *  @param  {string} [dryrun] the value of DRYRUN for the run; not set if omitted
+ *  @param  {Object<string, string>} [extra] further environment variables of the run
  *  @returns {{status: number, output: string}} exit code and the output
  */
-function runGrunt( cwd, target, dryrun ) {
+function runGrunt( cwd, target, dryrun, extra = { }) {
   const env = { ...process.env };
   delete env.DRYRUN;
+  delete env.ROLLUP_DRYRUN;
   if ( dryrun !== undefined ) { env.DRYRUN = dryrun; }
+  Object.assign( env, extra );
   const result = spawnSync( process.execPath, [ "run.js", `call_rollup:${ target }` ],
                             { cwd, env, encoding: "utf8" });
   return { status: result.status, output: `${ result.stdout }${ result.stderr }` };
@@ -152,12 +157,64 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( fs.readFileSync( path.join( cwd, "plugins", "closed.txt" ), "utf8" )).to.be( "cjs,es" );
     });
 
+    // the README examples: the task-level option 'config' and the targets
+    // 'always', 'treeshake', 'dotted' and 'envdryrun' (#142); they write
+    // 'readme/readme.js'
+    it( "Target 'always' with DRYRUN=true should bundle the task-level 'config' as ES module into 'readme/readme.js'", () => {
+      const result = runGrunt( cwd, "always", "true" );
+      expect( result.status ).to.be( 0 );
+      const bundle = fs.readFileSync( path.join( cwd, "readme", "readme.js" ), "utf8" );
+      expect( bundle ).to.contain( "bundled by the README example" );
+      expect( bundle ).not.to.contain( "'use strict'" );   // only format cjs writes it
+      expect( bundle ).not.to.contain( "kept without tree-shaking" );
+    });
+
+    it( "Target 'treeshake' should bundle without tree-shaking, in the format of the configuration", () => {
+      const file = path.join( cwd, "readme", "readme.js" );
+      fs.rmSync( file );
+      const result = runGrunt( cwd, "treeshake" );
+      expect( result.status ).to.be( 0 );
+      const bundle = fs.readFileSync( file, "utf8" );
+      expect( bundle ).to.contain( "kept without tree-shaking" );
+      expect( bundle ).to.contain( "'use strict'" );
+    });
+
+    it( "Target 'dotted' should warn about the key 'output.format' and bundle in the format of the configuration", () => {
+      const file = path.join( cwd, "readme", "readme.js" );
+      fs.rmSync( file );
+      const result = runGrunt( cwd, "dotted" );
+      expect( result.status ).to.be( 0 );
+      expect( result.output ).to.contain( "Unknown CLI flags: output.format" );
+      expect( fs.readFileSync( file, "utf8" )).to.contain( "'use strict'" );
+    });
+
+    it( "Target 'envdryrun' with ROLLUP_DRYRUN=true should succeed without writing 'readme/readme.js'", () => {
+      const file = path.join( cwd, "readme", "readme.js" );
+      fs.rmSync( file );
+      const result = runGrunt( cwd, "envdryrun", undefined, { ROLLUP_DRYRUN: "true" });
+      expect( result.status ).to.be( 0 );
+      expect( fs.existsSync( file )).to.be( false );
+    });
+
+    it( "Target 'envdryrun' without ROLLUP_DRYRUN should bundle into 'readme/readme.js'", () => {
+      const result = runGrunt( cwd, "envdryrun" );
+      expect( result.status ).to.be( 0 );
+      expect( fs.existsSync( path.join( cwd, "readme", "readme.js" ))).to.be( true );
+    });
+
     // the targets that must fail check the message as well: a task can also
     // fail for a reason that nobody expected
-    it( "Target 'invalid' (no option 'config') should fail with the reason", () => {
+    it( "Target 'json' should fail with the error that Rollup reports for a JSON configuration", () => {
+      const result = runGrunt( cwd, "json" );
+      expect( result.status ).not.to.be( 0 );
+      expect( result.output ).to.contain( "needs an import attribute" );
+      expect( fs.existsSync( path.join( cwd, "json" ))).to.be( false );
+    });
+
+    it( "Target 'invalid' (task-level option 'config' reset with null) should fail with the reason", () => {
       const result = runGrunt( cwd, "invalid" );
       expect( result.status ).not.to.be( 0 );
-      expect( result.output ).to.contain( "Invalid value for option 'config': expected a non-empty string, got undefined" );
+      expect( result.output ).to.contain( "Invalid value for option 'config': expected a non-empty string, got null" );
     });
 
     it( "Target 'missing' should fail with the message of Grunt", () => {

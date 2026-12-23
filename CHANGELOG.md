@@ -24,7 +24,13 @@ This file records every change that affects users of the package, including chan
 
 ### Fixed
 
-- No fixes yet
+- The examples of the README for `config`, `override` and `dryrun` work
+  as documented: the usage example loads a JavaScript configuration
+  instead of a JSON file, which Rollup cannot load, and its target
+  `always` sets `dryrun: false`; section "override" no longer names the
+  key `"output.format"`, which has no effect. The README says that the
+  path of `config` and the value of `override` reach Rollup unchanged
+  (#142)
 
 ### Security
 
