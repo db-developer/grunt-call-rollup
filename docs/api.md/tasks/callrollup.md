@@ -46,9 +46,10 @@
 ### grunt-call-rollup/tasks/callrollup.readConfig(grunt, config, [cmdline]) ⇒ <code>Promise.&lt;{options: Array.&lt;Object&gt;, warnings: Object}&gt;</code>
 > Loads and parses a Rollup configuration file.
 > 
->  This function attempts to load a Rollup config file (JS or JSON) using
->  Rollup's `loadConfigFile` helper. Optional `cmdline` parameters can
->  override configuration entries.
+>  This function attempts to load a Rollup config file using Rollup's
+>  `loadConfigFile` helper, which decides which files it can load (e.g.
+>  not a JSON file, #142). Optional `cmdline` parameters can override
+>  configuration entries.
 > 
 >  All warnings emitted by Rollup during config loading are flushed.
 > 

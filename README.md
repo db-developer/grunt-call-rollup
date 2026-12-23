@@ -86,15 +86,16 @@ Alternatively, the configuration can be integrated directly into the `Gruntfile.
 module.exports = function ( grunt, options ) {
   return {
     options: {
-      config: ".config/rollup.config.json" // path to Rollup configuration file
+      config: ".config/rollup.config.js" // path to Rollup configuration file
                         // 'config' is [required!] in either these task-level
                         // 'options' or in the 'options' of a target
     },
     always: { // target 'always' of Grunt multitask 'call_rollup'
       options: {        // options of a target extend and override the task-level options
-        dryrun: true,   // outputs Rollup options but does not run Rollup
+        dryrun: false,  // runs Rollup, also with DRYRUN=true
         override: {     // [optional!] Rollup's command-line options, which
                         // override the values found in the Rollup config file
+          output: { format: "es" }
         }
       }
     }
@@ -119,24 +120,35 @@ a function cannot be passed on as part of a command line.
 The path of the Rollup configuration file. It is required and has no
 default.
 
+The task passes the path unchanged to Rollup's `loadConfigFile`, and
+Rollup decides which files it can load: see
+[Rollup's configuration files](https://rollupjs.org/command-line-interface/#configuration-files).
+The task does not convert the file and does not catch Rollup's errors.
+A `*.json` file, for example, fails with Node.js' error
+`ERR_IMPORT_ATTRIBUTE_MISSING`, which Rollup passes on. Options of Rollup
+for loading the configuration, such as `configPlugin`, can be given with
+`override`; whether they help depends on your Rollup version.
+
 | Value | Result |
 | --- | --- |
-| a non-empty string | Rollup loads the file; if it does not exist, Rollup fails |
+| a non-empty string | Rollup loads the file; if it cannot load it, Rollup fails |
 | not set, `undefined`, `null` | the task fails |
 | any other value (also `false` and `""`) | the task fails |
 
 #### override
 
 Options that Rollup merges into the loaded configuration as if they were
-given on its command line: flat keys such as `treeshake` and keys of the
-output such as `"output.format"` or `{ output: { format: "es" }}` work. The
-task does not check them; Rollup decides about them. See
+given on its command line: flat keys such as `treeshake: false`, and keys
+of the output as an object, such as `output: { format: "es" }`. A key
+with a dot, such as `"output.format"`, has no effect: Rollup only warns
+about an unknown flag and builds with the configuration file. The task
+does not check the keys; Rollup decides about them. See
 [Rollup's command-line flags](https://rollupjs.org/command-line-interface/#command-line-flags).
 
 | Value | Result |
 | --- | --- |
 | not set, `undefined`, `null` | the configuration file applies unchanged |
-| any other value | passed on to Rollup unchanged; Rollup fails if it cannot use it |
+| any other value | passed on to Rollup unchanged; Rollup warns about keys it does not know, and fails if it cannot use a value |
 
 #### dryrun
 

@@ -1,0 +1,4 @@
+{
+  "input":  "readme.js",
+  "output": { "dir": "json", "format": "cjs" }
+}

@@ -63,7 +63,12 @@ the plugin there through Grunt:
 - a dry run that writes nothing;
 - a target with two outputs and a plugin, which checks that both outputs
   are written and that the `closeBundle` hook of the plugin runs;
-- a target without the option `config` and a target that does not exist.
+- the code examples of the README: the usage example with the task-level
+  option `config` and the target `always`, the forms of `override`, the
+  option `dryrun` from another environment variable, and a JSON
+  configuration, which fails with the error that Rollup reports;
+- a target that resets the task-level option `config` with `null`, and a
+  target that does not exist.
 
 The targets that must fail also check the message. The CI and the release workflow run
 `test_package` after the build; a release publishes exactly the tested
