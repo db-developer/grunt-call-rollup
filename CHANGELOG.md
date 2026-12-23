@@ -12,7 +12,9 @@ This file records every change that affects users of the package, including chan
 
 ### Changed
 
-- No changes yet
+- The README states that a function anywhere in the options, also under
+  a key the task does not know, makes the task fail with Node.js'
+  `DataCloneError` before it does any work (#144)
 
 ### Deprecated
 

@@ -114,6 +114,10 @@ inside one. A Grunt configuration is data: a configuration in a `*.json`
 file cannot hold a function, and no option of this task needs one.
 Rollup gets `override` as its command-line options, which are strings:
 a function cannot be passed on as part of a command line.
+A function anywhere in the options, also under a key the task does not
+know, makes the task fail before it does any work: the task copies its
+options with `structuredClone`, which rejects a function with a
+`DataCloneError`.
 
 #### config
 

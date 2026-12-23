@@ -205,6 +205,18 @@ describe( "02.00.options.callrollup.spec.js - Testing module 'lib/options/callro
                                   taskstub({ config: "rollup.config.js" }))); },
                         `${ MSG_ENV } 'yes'` );
     });
+    // a function anywhere in the options makes structuredClone fail before any
+    // option is checked: the task has no check of its own for functions (#144)
+    [[ "as option 'config'",       { config: () => "rollup.config.js" }],
+     [ "inside option 'override'", { config: "rollup.config.js", override: { plugins: [ () => ({ }) ]}}],
+     [ "under an unknown key",     { config: "rollup.config.js", unknown: () => 1 }]
+    ].forEach(([ where, values ]) => {
+      it( `should throw a DataCloneError for a function ${ where } (#144)`, () => {
+          expect(() => { callrollup.getTaskOptions( taskstub( values )); }).to.throwException(( error ) => {
+            expect( error.name ).to.be( "DataCloneError" );
+          });
+      });
+    });
     it( "should not change the input and return a new object on every call", () => {
         const input  = { config: "rollup.config.js", dryrun: null, override: { output: { format: "es" }}, other: 1 };
         const copy   = structuredClone( input );
