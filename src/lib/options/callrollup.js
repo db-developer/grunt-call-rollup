@@ -140,14 +140,17 @@ module.exports.getOverride = function getOverride( value ) {
 
 /**
  *  Validates a set of task options and returns the effective options.
- *  Unknown keys are dropped.
+ *  Unknown keys are dropped. `values` is not copied: pass a copy, not
+ *  Grunt's object.
  *
- *  @ignore
+ *  @function module:grunt-call-rollup/options/callrollup.resolve
  *  @param   {Object} values  The task options (a copy, not Grunt's object)
- *  @returns {{config: string, dryrun: boolean, override: *}} the effective options
- *  @throws  {TypeError}      If an option has an invalid value
+ *  @returns {{config: string, dryrun: boolean, override: *}} A new object
+ *                            with the effective options
+ *  @throws  {TypeError}      If an option has an invalid value (see `getConfig`,
+ *                            `getDryrun`), or if `values` is `null` or `undefined`
  */
-function _resolve( values ) {
+module.exports.resolve = function resolve( values ) {
   return {
     config:   module.exports.getConfig(   values.config   ),
     dryrun:   module.exports.getDryrun(   values.dryrun   ),
@@ -174,7 +177,7 @@ function _resolve( values ) {
  *                              or `DRYRUN` is invalid (see `getConfig`, `getDryrun`)
  */
 module.exports.getTaskOptions = function getTaskOptions(task) {
-  return _resolve( structuredClone( task.options()));
+  return module.exports.resolve( structuredClone( task.options()));
 }
 
 /**
@@ -201,5 +204,5 @@ module.exports.toArgs = function toArgs(grunt, task, options) {
     throw new Error(_STRINGS.ERROR_MSG_MISSING_TASK);
   }
 
-  return options ? _resolve( structuredClone( options )) : module.exports.getTaskOptions( task );
+  return options ? module.exports.resolve( structuredClone( options )) : module.exports.getTaskOptions( task );
 }

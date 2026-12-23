@@ -21,6 +21,7 @@
 
 const constants =  require( "../constants" );
 const options   =  require( "../options"   );
+const utils     =  require( "../utils"     );
 
 /**
  *  String table initializer
@@ -28,7 +29,6 @@ const options   =  require( "../options"   );
  */
 function _init_STRINGS() {
   const execute           = "execute";
-  const config            = "config";
   const missingproperty   = "Missing property";
   const rollup            = "rollup";
   const notclosed         = "Rollup could not close the bundle";
@@ -37,8 +37,6 @@ function _init_STRINGS() {
     ERROR_MSG_CLOSE:              `${ notclosed }`,
     ERROR_MSG_CLOSE_AFTER_WRITE:  `${ notclosed } after writing it failed`,
     ERROR_MSG_MISSING_OBJ:        `${ execute }: ${ missingproperty } 'obj'.`,
-    LOGINTRO:                     `Will ${ execute }: ${ rollup } with ${ config }`,
-    NOTSHOWN:                     "the configuration cannot be shown",
     PACKAGE:                      `${ rollup }`,
     VERBOSE:                      "verbose"
   };
@@ -102,23 +100,6 @@ module.exports.readConfig = async function readConfig(grunt, config, cmdline) {
   warnings.flush();
 
   return { options, warnings };
-}
-
-/**
- *  Builds the log message of the loaded Rollup configuration.
- *
- *  `JSON.stringify` drops the functions of the configuration. If it fails
- *  (e.g. for a configuration with a cycle), the message says that the
- *  configuration cannot be shown, and why; the task goes on (#89).
- *
- *  @ignore
- *  @param   {Object[]} options   The loaded Rollup configuration
- *  @param   {Object}   warnings  The warnings object of `loadConfigFile`
- *  @returns {string}             The log message
- */
-function _logmessage( options, warnings ) {
-  try   { return `${ _STRINGS.LOGINTRO } ${ JSON.stringify({ options, warnings }) }`; }
-  catch ( error ) { return `${ _STRINGS.LOGINTRO } (${ _STRINGS.NOTSHOWN }: ${ error.message })`; }
 }
 
 /**
@@ -196,12 +177,12 @@ module.exports.execute = async function execute(grunt, task, obj) {
   const { options, warnings } = await module.exports.readConfig(grunt, obj.config, obj.override);
 
   if (obj.dryrun === true) {
-    grunt.log.ok( _logmessage( options, warnings ));
+    grunt.log.ok( utils.logmessage( options, warnings ));
     return obj;
   }
 
   if ( grunt.option( _STRINGS.VERBOSE )) {
-       grunt.verbose.ok( _logmessage( options, warnings ));
+       grunt.verbose.ok( utils.logmessage( options, warnings ));
   }
 
   // Load Rollup package
