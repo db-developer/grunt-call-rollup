@@ -12,9 +12,10 @@
  *  Issues:
  *  - #74 ci: build and publish the package in separate jobs
  *  - #75 ci: test the packed plugin and the lowest supported Grunt version
- *  - #89 feat!: validate the task options as the strict grunt plugin conventions define
+ *  - #89 feat!: validate the task options
  *  - #95 fix: the task never calls bundle.close(), so closeBundle hooks do not run
  *  - #117 docs: the README does not say how DRYRUN affects environments that set it, and the versioning rule does not cover environment variables
+ *  - #126 docs: a test file header quotes a former issue title
  *
  *  © 2024 - 2026, db-developer.
  *  Licensed under the MIT license.
