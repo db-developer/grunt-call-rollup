@@ -162,11 +162,14 @@ function _resolve( values ) {
  *
  *  The options of `task.options()` are deep-copied first, so neither the
  *  task configuration nor the defaults are changed; every call returns a
- *  new object.
+ *  new object. The copy is made with `structuredClone`, which rejects a
+ *  function anywhere in the options; the task has no check of its own for
+ *  functions (#144).
  *
  *  @function module:grunt-call-rollup/options/callrollup.getTaskOptions
  *  @param   {grunt.task} task  The current Grunt task instance
  *  @returns {{config: string, dryrun: boolean, override: *}} Resolved task options
+ *  @throws  {DOMException}     `DataCloneError`, if the options hold a function
  *  @throws  {TypeError}        If `config` or `dryrun` has an invalid value,
  *                              or `DRYRUN` is invalid (see `getConfig`, `getDryrun`)
  */

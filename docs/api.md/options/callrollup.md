@@ -103,11 +103,14 @@
 > 
 >  The options of `task.options()` are deep-copied first, so neither the
 >  task configuration nor the defaults are changed; every call returns a
->  new object.
+>  new object. The copy is made with `structuredClone`, which rejects a
+>  function anywhere in the options; the task has no check of its own for
+>  functions (#144).
 
 **Returns**: <code>Object</code> - Resolved task options  
 **Throws**:
 
+- <code>DOMException</code> `DataCloneError`, if the options hold a function
 - <code>TypeError</code> If `config` or `dryrun` has an invalid value,
                              or `DRYRUN` is invalid (see `getConfig`, `getDryrun`)
 
