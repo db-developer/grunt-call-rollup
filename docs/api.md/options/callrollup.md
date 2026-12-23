@@ -13,6 +13,7 @@
     * [.getConfig(value)](#module_grunt-call-rollup/options/callrollup.getConfig) ⇒ <code>string</code>
     * [.getDryrun([value])](#module_grunt-call-rollup/options/callrollup.getDryrun) ⇒ <code>boolean</code>
     * [.getOverride([value])](#module_grunt-call-rollup/options/callrollup.getOverride) ⇒ <code>\*</code>
+    * [.resolve(values)](#module_grunt-call-rollup/options/callrollup.resolve) ⇒ <code>Object</code>
     * [.getTaskOptions(task)](#module_grunt-call-rollup/options/callrollup.getTaskOptions) ⇒ <code>Object</code>
     * [.toArgs(grunt, task, [options])](#module_grunt-call-rollup/options/callrollup.toArgs) ⇒ <code>Object</code>
 
@@ -92,6 +93,26 @@
 | Param | Type | Description |
 | --- | --- | --- |
 | [value] | <code>\*</code> | The value of the option `override` |
+
+
+<br><a name="module_grunt-call-rollup/options/callrollup.resolve"></a>
+
+### grunt-call-rollup/options/callrollup.resolve(values) ⇒ <code>Object</code>
+> Validates a set of task options and returns the effective options.
+>  Unknown keys are dropped. `values` is not copied: pass a copy, not
+>  Grunt's object.
+
+**Returns**: <code>Object</code> - A new object
+                           with the effective options  
+**Throws**:
+
+- <code>TypeError</code> If an option has an invalid value (see `getConfig`,
+                           `getDryrun`), or if `values` is `null` or `undefined`
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| values | <code>Object</code> | The task options (a copy, not Grunt's object) |
 
 
 <br><a name="module_grunt-call-rollup/options/callrollup.getTaskOptions"></a>

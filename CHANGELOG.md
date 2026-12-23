@@ -15,6 +15,12 @@ This file records every change that affects users of the package, including chan
 - The README states that a function anywhere in the options, also under
   a key the task does not know, makes the task fail with Node.js'
   `DataCloneError` before it does any work (#144)
+- The helper functions of the options and tasks modules follow the design
+  decision on exported functions: the log message of the configuration
+  is built by the new module `utils`, and the options module exports the
+  check of the options as `resolve`. A name that starts with `_` now marks
+  a module-private function or constant. The behavior of the task does
+  not change (#146)
 
 ### Deprecated
 

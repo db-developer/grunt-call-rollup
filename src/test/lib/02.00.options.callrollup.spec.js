@@ -160,6 +160,36 @@ describe( "02.00.options.callrollup.spec.js - Testing module 'lib/options/callro
     });
   });
 
+  describe( "Testing function 'resolve' of module 'options/callrollup' (#146)", () => {
+    it( "Function 'resolve' should exist", () => {
+        expect( callrollup.resolve ).not.to.be( undefined  );
+        expect( callrollup.resolve ).not.to.be( null       );
+        expect( callrollup.resolve ).to.be.a(   "function" );
+    });
+    [ undefined, null ].forEach(( value ) => {
+      it( `should throw a TypeError if 'values' is ${ value }`, () => {
+          expect(() => { callrollup.resolve( value ); }).to.throwException(( error ) => {
+            expect( error ).to.be.a( TypeError );
+          });
+      });
+    });
+    it( "should return a new object with config, dryrun and override", () => {
+        const override = { treeshake: false };
+        const values   = { config: "rollup.config.js", dryrun: true, override, unknown: 1 };
+        const value    = callrollup.resolve( values );
+        expect( value ).to.eql({ config: "rollup.config.js", dryrun: true, override });
+        expect( value ).not.to.be( values );
+        expect( value.override ).to.be( override );
+    });
+    it( "should apply the defaults for options that are not set", () => {
+        expect( withDryrunEnv( undefined, () => callrollup.resolve({ config: "rollup.config.js" })))
+              .to.eql({ config: "rollup.config.js", dryrun: false, override: undefined });
+    });
+    it( "should throw a TypeError for an invalid option 'config'", () => {
+        expectTypeError(() => { callrollup.resolve({ config: "" }); }, `${ MSG_CONFIG } ''` );
+    });
+  });
+
   describe( "Testing function 'getTaskOptions' of module 'options/callrollup' with a task stub (#89)", () => {
     it( "should return config, dryrun and override of valid options", () => {
         const override = { treeshake: false };

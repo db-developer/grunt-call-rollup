@@ -13,6 +13,7 @@
     * [.getConfig(value)](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getConfig) ⇒ <code>string</code>
     * [.getDryrun([value])](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getDryrun) ⇒ <code>boolean</code>
     * [.getOverride([value])](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getOverride) ⇒ <code>\*</code>
+    * [.resolve(values)](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.resolve) ⇒ <code>Object</code>
     * [.getTaskOptions(task)](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.getTaskOptions) ⇒ <code>Object</code>
     * [.toArgs(grunt, task, [options])](api.md/options/callrollup.md#module_grunt-call-rollup/options/callrollup.toArgs) ⇒ <code>Object</code>
 * [grunt-call-rollup/tasks](api.md/tasks/index.md#module_grunt-call-rollup/tasks)
@@ -25,5 +26,7 @@
     * [.runTask(grunt, task)](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.runTask) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.createTaskFunction(grunt, [run])](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.createTaskFunction) ⇒ <code>function</code>
     * [.registerMultiTask(grunt)](api.md/tasks/callrollup.md#module_grunt-call-rollup/tasks/callrollup.registerMultiTask)
+* [grunt-call-rollup/utils](api.md/utils.md#module_grunt-call-rollup/utils)
+    * [.logmessage([options], [warnings])](api.md/utils.md#module_grunt-call-rollup/utils.logmessage) ⇒ <code>string</code>
 
 <!-- markdownlint-disable-file -->
