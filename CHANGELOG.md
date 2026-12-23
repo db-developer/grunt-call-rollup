@@ -37,6 +37,10 @@ This file records every change that affects users of the package, including chan
 - The README states that functions are not supported as option values:
   a Grunt configuration is data, and Rollup gets `override` as its
   command-line options, which are strings (#112)
+- The README says how `DRYRUN` affects an environment that already sets it
+  for another tool: the task runs dry or fails; `DRYRUN= grunt call_rollup`
+  runs Rollup. Section "Versioning" classifies reading an environment
+  variable that all db-developer Grunt plugins share as minor (#117)
 
 ## [3.0.0] - 2026-12-21
 

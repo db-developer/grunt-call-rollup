@@ -177,6 +177,15 @@ variable:
 always: { options: { dryrun: false }}   // runs Rollup, also with DRYRUN=true
 ```
 
+The task reads `DRYRUN` since version 3.0.0. If your environment already
+sets `DRYRUN` for another tool, the task runs dry (`"true"`) or fails (any
+value but `"true"`, `"false"` and `""`). Set the option `dryrun` in the
+targets, or empty the variable for the Grunt run, which counts as not set:
+
+```bash
+DRYRUN= grunt call_rollup
+```
+
 The option itself takes only `true` or `false`. A value from somewhere
 else, e.g. from another environment variable, is a string, and
 `Boolean( "false" )` is `true`; convert it yourself, the task rejects a
@@ -227,11 +236,15 @@ Changes are classified as follows:
 
 - **Major:** removing or renaming the task or an option; changing a
   documented default; making the task fail where it succeeded before, or
-  the other way round; raising the minimum Node.js, Grunt or Rollup
-  version (the lower bound of a peer dependency); moving a package from
-  `dependencies` to `peerDependencies`.
+  the other way round, except for a shared environment variable (see
+  Minor); raising the minimum Node.js, Grunt or Rollup version (the lower
+  bound of a peer dependency); moving a package from `dependencies` to
+  `peerDependencies`.
 - **Minor:** new options, additional accepted values for an option;
-  marking an option as deprecated without removing it.
+  marking an option as deprecated without removing it; reading an
+  environment variable that all db-developer Grunt plugins share, such as
+  `DRYRUN` (see [dryrun](#dryrun)), although an environment that already
+  sets it for another purpose has to change it.
 - **Patch:** bug fixes that restore documented behavior; documentation;
   internal changes in `src/lib/` and changes to build and tests that leave
   the public interface unchanged; updates of `devDependencies`.

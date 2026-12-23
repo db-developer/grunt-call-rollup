@@ -14,6 +14,7 @@
  *  - #75 ci: test the packed plugin and the lowest supported Grunt version
  *  - #89 feat!: validate the task options as the strict grunt plugin conventions define
  *  - #95 fix: the task never calls bundle.close(), so closeBundle hooks do not run
+ *  - #117 docs: the README does not say how DRYRUN affects environments that set it, and the versioning rule does not cover environment variables
  *
  *  © 2024 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -123,6 +124,17 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( result.status ).to.be( 0 );
       const bundle = fs.readFileSync( path.join( cwd, "output", "index.js" ), "utf8" );
       expect( bundle ).to.contain( "bundled by the packed grunt-call-rollup" );
+    });
+
+    // the README example 'DRYRUN= grunt call_rollup': an environment that sets
+    // DRYRUN for another tool empties it for the Grunt run; the bundle of
+    // target 'valid' is removed first, so that writing it shows that Rollup ran (#117)
+    it( "Target 'valid' with DRYRUN=\"\" should bundle the input into 'output/index.js'", () => {
+      const file = path.join( cwd, "output", "index.js" );
+      fs.rmSync( file );
+      const result = runGrunt( cwd, "valid", "" );
+      expect( result.status ).to.be( 0 );
+      expect( fs.existsSync( file )).to.be( true );
     });
 
     it( "Target 'dryrun' should succeed without writing its output directory", () => {
