@@ -19,7 +19,7 @@ const expect    = require( "expect.js"   );
 describe( "00.02.constants.spec.js - Testing module 'lib/constants.js'", () => {
   const constants = require( "../../lib/constants" );
 
-  describe( "Testing exports of module 'options/callnpm'", () => {
+  describe( "Testing exports of module 'constants'", () => {
     it( "Property 'TASKNAME' should exist", () => {
         const taskname = "call_rollup"
         expect( constants.TASKNAME        ).not.to.be( undefined  );

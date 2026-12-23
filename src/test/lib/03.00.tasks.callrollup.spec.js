@@ -177,7 +177,7 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
                             .catch(( error ) => { done( error ); });
                      }).not.to.throwException(/* ( error ) => { console.error( error )} */);
     });
-    it( "should be callable with parameters 'grunt' and 'obj' { config: } and resolve", ( done ) => {
+    it( "should be callable with parameters 'grunt' and 'obj' { config: } but get rejected, if the entry module does not exist", ( done ) => {
         const errmsg  = "Could not resolve entry module \"src/index.js\".";
         expect(() => { tasks.execute( env.grunt, undefined, { config: `${ cfgdir }/rollup.test.0.config.js` })
                             .then(( value ) => { done( new Error( "Should be rejected!" )); },
