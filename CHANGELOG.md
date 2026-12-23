@@ -41,6 +41,9 @@ This file records every change that affects users of the package, including chan
   for another tool: the task runs dry or fails; `DRYRUN= grunt call_rollup`
   runs Rollup. Section "Versioning" classifies reading an environment
   variable that all db-developer Grunt plugins share as minor (#117)
+- The README, section "Versioning", states that a breaking change is
+  announced as deprecated in a minor release before the major release that
+  makes it, and that its issue carries the label `breaking` (#123)
 
 ## [3.0.0] - 2026-12-21
 
