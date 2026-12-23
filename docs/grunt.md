@@ -52,10 +52,20 @@ below `src/test/tmp/package/`:
   installs (`package-lock.json`);
 - `lowest`: with the lowest versions that `peerDependencies` allows.
 
-The tests in `src/test/package/` then run the plugin there through Grunt:
-a target that bundles a file, a dry run that writes nothing, a target
-without the option `config` and a target that does not exist. The targets
-that must fail also check the message. The CI and the release workflow run
+The tests in `src/test/package/` first check that the plugin is installed
+with `tasks/tasks.js` and `lib/index.js`, and that `grunt` and `rollup`
+resolve inside the empty project in the expected versions. Then they run
+the plugin there through Grunt:
+
+- a target that bundles a file;
+- the same target with `DRYRUN=true`, which writes nothing, and with
+  `DRYRUN=""`, which bundles (the example in the README);
+- a dry run that writes nothing;
+- a target with two outputs and a plugin, which checks that both outputs
+  are written and that the `closeBundle` hook of the plugin runs;
+- a target without the option `config` and a target that does not exist.
+
+The targets that must fail also check the message. The CI and the release workflow run
 `test_package` after the build; a release publishes exactly the tested
 `.tgz`.
 
@@ -158,6 +168,14 @@ for a reason.
 npm lists the packages:
 [Grunt packages of db-developer](https://www.npmjs.com/search?q=keywords%3Agrunt%20maintainer%3Adb-developer).
 
+### Deviations
+
+- `rollup_build` runs the task `rollup` of
+  [grunt-rollup](https://www.npmjs.com/package/grunt-rollup), not the task
+  `call_rollup` of the other packages. That task is this plugin, and a
+  plugin does not run itself in its own build (see
+  [design decisions](design-decisions.md#grunt-packages-a-plugin-does-not-run-itself-in-its-own-build)).
+
 ### Consequences
 
 - The published entry module is one file that holds all modules of
@@ -234,4 +252,4 @@ Please file an issue on
 
 [\[TOP\]](#grunt-tasks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[API\]](api.index.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-21 18:10" } -->
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-23 09:30" } -->
