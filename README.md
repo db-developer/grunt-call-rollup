@@ -21,7 +21,7 @@ Integrate Rollup builds directly into Grunt processes using the Rollup JavaScrip
 
 - Developers
   - [Testing grunt-call-rollup](docs/grunt.md#testing)
-  - [Code coverage of tests for grunt-call-rollup](docs/grunt.md#code-coverage)
+  - [Code coverage of tests for grunt-call-rollup](docs/grunt.md#one-test-run-with-lint-and-coverage)
   - [Build grunt-call-rollup from scratch](docs/grunt.md#the-build-bundles-the-entry-module-with-rollup)
   - [NPM integration of grunt-call-rollup](docs/grunt.md#tasks)
   - [Frameworks used for testing, building, etc.](docs/frameworks.md)
