@@ -12,15 +12,7 @@ This file records every change that affects users of the package, including chan
 
 ### Changed
 
-- The README states that a function anywhere in the options, also under
-  a key the task does not know, makes the task fail with Node.js'
-  `DataCloneError` before it does any work (#144)
-- The helper functions of the options and tasks modules follow the design
-  decision on exported functions: the log message of the configuration
-  is built by the new module `utils`, and the options module exports the
-  check of the options as `resolve`. A name that starts with `_` now marks
-  a module-private function or constant. The behavior of the task does
-  not change (#146)
+- No changes yet
 
 ### Deprecated
 
@@ -32,6 +24,28 @@ This file records every change that affects users of the package, including chan
 
 ### Fixed
 
+- No fixes yet
+
+### Security
+
+- No security fixes yet
+
+## [3.0.2] - 2026-12-24
+
+### Changed
+
+- The README states that a function anywhere in the options, also under
+  a key the task does not know, makes the task fail with Node.js'
+  `DataCloneError` before it does any work (#144)
+- The helper functions of the options and tasks modules follow the design
+  decision on exported functions: the log message of the configuration
+  is built by the new module `utils`, and the options module exports the
+  check of the options as `resolve`. A name that starts with `_` now marks
+  a module-private function or constant. The behavior of the task does
+  not change (#146)
+
+### Fixed
+
 - The examples of the README for `config`, `override` and `dryrun` work
   as documented: the usage example loads a JavaScript configuration
   instead of a JSON file, which Rollup cannot load, and its target
@@ -39,10 +53,6 @@ This file records every change that affects users of the package, including chan
   key `"output.format"`, which has no effect. The README says that the
   path of `config` and the value of `override` reach Rollup unchanged
   (#142)
-
-### Security
-
-- No security fixes yet
 
 ## [3.0.1] - 2026-12-23
 
