@@ -222,6 +222,10 @@ This means:
 - No dependency on a globally installed Rollup binary
 - Full control over the Rollup configuration object at runtime
 
+If the configuration cannot be loaded or Rollup fails, the task fails with that
+error. To see where it occurred, run the task with the Grunt option `--stack`:
+it prints the stack trace of the error.
+
 ## Versioning
 
 `grunt-call-rollup` follows [Semantic Versioning](https://semver.org/).

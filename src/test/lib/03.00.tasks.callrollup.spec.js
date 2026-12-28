@@ -632,7 +632,7 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
           })
           .catch(( error ) => { done( error ); });
     });
-    it( "should log the error and call 'done( false )' if 'run' rejects", ( done ) => {
+    it( "should pass the error to 'done' without logging it if 'run' rejects", ( done ) => {
         const grunt    = gruntstub();
         const deferred = deferredrun();
         const t        = taskstub();
@@ -641,24 +641,42 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
         deferred.reject( error );
         t.finished
           .then(( args ) => {
-            expect( args         ).to.eql( [ false ] );
-            expect( grunt.errors ).to.eql( [ error ] );
+            expect( args.length  ).to.be( 1     );
+            expect( args[ 0 ]    ).to.be( error );
+            expect( grunt.errors ).to.eql( [ ]  ); // Grunt reports the error
             done();
           })
           .catch(( error ) => { done( error ); });
     });
-    it( "should log the error and call 'done( false )' if 'run' throws", ( done ) => {
+    it( "should pass the error to 'done' without logging it if 'run' throws", ( done ) => {
         const grunt = gruntstub();
         const t     = taskstub();
         const error = new Error( "run failed" );
         tasks.createTaskFunction( grunt, () => { throw error; }).call( t.task );
         t.finished
           .then(( args ) => {
-            expect( args         ).to.eql( [ false ] );
-            expect( grunt.errors ).to.eql( [ error ] );
+            expect( args.length  ).to.be( 1     );
+            expect( args[ 0 ]    ).to.be( error );
+            expect( grunt.errors ).to.eql( [ ]  ); // Grunt reports the error
             done();
           })
           .catch(( error ) => { done( error ); });
+    });
+    [ undefined, null, "run failed" ].forEach(( value ) => {
+      it( `should pass an Error to 'done' if 'run' rejects with ${ JSON.stringify( value )}`, ( done ) => {
+          const deferred = deferredrun();
+          const t        = taskstub();
+          tasks.createTaskFunction( gruntstub(), deferred.run ).call( t.task );
+          deferred.reject( value );
+          t.finished
+            .then(( args ) => {
+              expect( args.length       ).to.be( 1 );
+              expect( args[ 0 ]         ).to.be.an( Error );
+              expect( args[ 0 ].message ).to.be( String( value ));
+              done();
+            })
+            .catch(( error ) => { done( error ); });
+      });
     });
     it( "should register a task function created by 'createTaskFunction'", ( done ) => {
         let   callArgs;
@@ -672,7 +690,8 @@ describe( "03.00.tasks.callrollup.spec.js - Testing module 'lib/task/callrollup.
         // the stubs provide neither grunt API nor task options, so the real 'runTask' fails
         t.finished
           .then(( args ) => {
-            expect( args ).to.eql( [ false ] );
+            expect( args.length ).to.be( 1 );
+            expect( args[ 0 ]   ).to.be.an( Error );
             done();
           })
           .catch(( error ) => { done( error ); });
