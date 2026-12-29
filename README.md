@@ -82,7 +82,9 @@ Of course, the task can be integrated into any complex build process.
 The following examples assume that the package
 [`load-grunt-config-files`](https://www.npmjs.com/package/load-grunt-config-files)
 loads the configuration. It does not load plugins: your Gruntfile still needs
-`grunt.loadNpmTasks("grunt-call-rollup")`.
+`grunt.loadNpmTasks("grunt-call-rollup")`, or the package
+[`load-grunt-plugin-tasks`](https://www.npmjs.com/package/load-grunt-plugin-tasks),
+which loads all Grunt plugins of your project with one call.
 
 Alternatively, the configuration can be integrated directly into the `Gruntfile.js`.
 
