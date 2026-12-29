@@ -97,7 +97,9 @@ the plugin there through Grunt:
 - a target that resets the task-level option `config` with `null`, and a
   target that does not exist.
 
-The targets that must fail also check the message. The CI and the release workflow run
+The targets that must fail also check the message. The examples are copies of
+those in the README; `src/test/lib/00.03.readme.spec.js` compares both sides
+with every `npx grunt test`. The CI and the release workflow run
 `test_package` after the build; a release publishes exactly the tested
 `.tgz`. The CI skips all tests if a change cannot affect them (see
 [design decisions](design-decisions.md#the-ci-skips-the-tests-if-a-change-cannot-affect-them)).
