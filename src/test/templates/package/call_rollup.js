@@ -1,7 +1,7 @@
 /**
  *  Copy of the usage example of the README in the empty project of the task
  *  "test_package": the task-level options and the target 'always'. The
- *  Gruntfile loads it in place of load-grunt-config. The test
+ *  Gruntfile loads it in place of load-grunt-config-files. The test
  *  00.03.readme.spec.js compares it with the README (#201).
  */
 "use strict";
