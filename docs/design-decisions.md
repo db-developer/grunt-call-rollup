@@ -300,9 +300,9 @@ for the required check forever.
 
 **Consequences:** A successful run can end after a few seconds; its log says
 `skip the tests: true`. `README.md` always leads to a full run, because
-`src/test/package/90.01.package.spec.js` tests its examples. The test runs
-copies of them in `src/test/templates/package/` and does not read the README,
-so it does not notice an example that was changed only there. An outdated
+`src/test/lib/00.03.readme.spec.js` compares its examples with their copies in
+`src/test/templates/package/`, which `src/test/package/90.01.package.spec.js`
+runs. An example that was changed on only one side fails the tests. An outdated
 dependency is noticed only by the next full run. The release workflow always
 runs all tests before it publishes.
 

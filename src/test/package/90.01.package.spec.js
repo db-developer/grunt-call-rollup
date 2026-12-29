@@ -17,6 +17,7 @@
  *  - #117 docs: the README does not say how DRYRUN affects environments that set it, and the versioning rule does not cover environment variables
  *  - #126 docs: a test file header quotes a former issue title
  *  - #142 docs: README examples of config and override do not work, and no test runs them
+ *  - #201 test: compare the code examples of the README with their tested copies
  *
  *  © 2024 - 2026, db-developer.
  *  Licensed under the MIT license.
@@ -158,8 +159,8 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
     });
 
     // the README examples: the task-level option 'config' and the targets
-    // 'always', 'treeshake', 'dotted' and 'envdryrun' (#142); they write
-    // 'readme/readme.js'
+    // 'always', 'dryrunfalse', 'treeshake', 'dotted' and 'envdryrun' (#142);
+    // they write 'readme/readme.js'
     it( "Target 'always' with DRYRUN=true should bundle the task-level 'config' as ES module into 'readme/readme.js'", () => {
       const result = runGrunt( cwd, "always", "true" );
       expect( result.status ).to.be( 0 );
@@ -167,6 +168,15 @@ for ( const [ stage, expected ] of Object.entries( STAGES )) {
       expect( bundle ).to.contain( "bundled by the README example" );
       expect( bundle ).not.to.contain( "'use strict'" );   // only format cjs writes it
       expect( bundle ).not.to.contain( "kept without tree-shaking" );
+    });
+
+    // the README example 'always: { options: { dryrun: false }}' (#201)
+    it( "Target 'dryrunfalse' with DRYRUN=true should bundle in the format of the configuration", () => {
+      const file = path.join( cwd, "readme", "readme.js" );
+      fs.rmSync( file );
+      const result = runGrunt( cwd, "dryrunfalse", "true" );
+      expect( result.status ).to.be( 0 );
+      expect( fs.readFileSync( file, "utf8" )).to.contain( "'use strict'" );
     });
 
     it( "Target 'treeshake' should bundle without tree-shaking, in the format of the configuration", () => {
